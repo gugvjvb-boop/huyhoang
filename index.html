@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ Sơ Cá Nhân | TRẦN HUY HOÀNG</title>
+    
+    <!-- Google Fonts: Be Vietnam Pro & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', '"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        slate: {
+                            850: '#151e2e',
+                            950: '#0a0f1c',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-primary-500 selection:text-white">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo / Brand -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-600 to-indigo-600 flex items-center justify-center text-white font-display font-bold text-lg shadow-md shadow-primary-500/20 group-hover:scale-105 transition-transform">
+                        <span id="nav-initials">NA</span>
+                    </div>
+                    <span id="nav-name" class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white">Nguyễn Văn A</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="text-sm font-medium text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Giới thiệu</a>
+                    <a href="#skills-edu" class="text-sm font-medium text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Kỹ năng & Học vấn</a>
+                    <a href="#projects" class="text-sm font-medium text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Dự án & Thành tựu</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-primary-600 dark:text-slate-300 dark:hover:text-primary-400 transition-colors">Liên hệ</a>
+                </nav>
+
+                <!-- Right Controls: Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="theme-toggle" aria-label="Chuyển đổi giao diện Sáng/Tối" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+                        <i data-lucide="moon" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="sun" class="w-5 h-5 block dark:hidden text-slate-700"></i>
+                    </button>
+                    
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium shadow-sm shadow-primary-500/20 transition-all">
+                        <span>Kết nối</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Giới thiệu</a>
+            <a href="#skills-edu" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Kỹ năng & Học vấn</a>
+            <a href="#projects" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Dự án & Thành tựu</a>
+            <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Liên hệ</a>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- ================= HERO SECTION ================= -->
+        <section class="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+            <!-- Decorative Background Blobs -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-full pointer-events-none -z-10">
+                <div class="absolute top-10 left-10 w-72 h-72 bg-primary-400/20 dark:bg-primary-600/15 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-10 right-10 w-80 h-80 bg-indigo-400/20 dark:bg-indigo-600/15 rounded-full blur-3xl"></div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-16">
+                    <!-- Left Text Content -->
+                    <div class="flex-1 text-center lg:text-left space-y-6 animate-fade-in-up">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-50 dark:bg-primary-950/60 border border-primary-200 dark:border-primary-800/60 text-primary-700 dark:text-primary-300 text-xs sm:text-sm font-medium">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                            </span>
+                            <span>Sẵn sàng cho cơ hội thực tập & hợp tác mới</span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <p class="text-base sm:text-lg font-medium text-slate-500 dark:text-slate-400">Xin chào, tôi là</p>
+                            <h1 id="hero-name" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 dark:text-white leading-tight">
+                                TRẦN HUY HOÀNG
+                            </h1>
+                            <h2 id="hero-role" class="text-lg sm:text-xl lg:text-2xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-indigo-600 dark:from-primary-400 dark:to-indigo-400">
+                                Sinh viên Tài chính / Người đam mê phân tích dữ liệu
+                            </h2>
+                        </div>
+
+                        <p id="hero-bio" class="max-w-2xl mx-auto lg:mx-0 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+                            Tôi đam mê việc chuyển hóa các con số tài chính phức tạp thành những chiến lược kinh doanh rõ ràng. Với nền tảng vững chắc về phân tích định lượng và tư duy quản trị, tôi luôn tìm kiếm giải pháp tối ưu cho sự tăng trưởng bền vững.
+                        </p>
+
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white font-semibold shadow-lg shadow-primary-600/25 hover:-translate-y-0.5 transition-all">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Liên hệ ngay</span>
+                            </a>
+                            <button id="download-cv-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold border border-slate-200 dark:border-slate-700 shadow-sm hover:-translate-y-0.5 transition-all">
+                                <i data-lucide="download" class="w-4 h-4 text-primary-600 dark:text-primary-400"></i>
+                                <span>Tải CV (PDF)</span>
+                            </button>
+                        </div>
+
+                        <!-- Quick Social Links -->
+                        <div class="flex items-center justify-center lg:justify-start gap-4 pt-4 text-slate-500 dark:text-slate-400">
+                            <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="p-2.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                <i data-lucide="linkedin" class="w-5 h-5"></i>
+                            </a>
+                            <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub" class="p-2.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                            </a>
+                            <a href="mailto:tranhuyhoang@example.com" aria-label="Email" class="p-2.5 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-rose-500 transition-colors">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Avatar Card -->
+                    <div class="relative flex-shrink-0 animate-float">
+                        <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-3xl p-2 bg-gradient-to-tr from-primary-600 via-indigo-500 to-sky-400 shadow-2xl shadow-primary-500/20">
+                            <div class="w-full h-full rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800">
+                                <img id="hero-avatar" 
+                                     src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
+                                     onerror="this.onerror=null;this.src='https://placehold.co/600x600/2563eb/ffffff?text=Nguyen+Van+A';" 
+                                     alt="Ảnh đại diện cá nhân" 
+                                     class="w-full h-full object-cover object-center">
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge 1 -->
+                        <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-6 bg-white dark:bg-slate-850 p-3.5 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">GPA Tích lũy</p>
+                                <p class="font-display font-bold text-sm text-slate-900 dark:text-white">3.85 / 4.00</p>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge 2 -->
+                        <div class="hidden sm:flex items-center gap-3 absolute -top-4 -right-6 bg-white dark:bg-slate-850 p-3.5 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Chứng chỉ</p>
+                                <p class="font-display font-bold text-sm text-slate-900 dark:text-white">CFA Level I Candidate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT ME SECTION ================= -->
+        <section id="about" class="py-16 sm:py-24 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-14">
+                    <span class="text-primary-600 dark:text-primary-400 font-semibold text-sm tracking-wider uppercase">Về bản thân</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Giới Thiệu Chung</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-4 text-base sm:text-lg">
+                        Hành trình học tập, định hướng nghề nghiệp và những giá trị cốt lõi tôi luôn theo đuổi trong công việc.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Narrative Card -->
+                    <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-850 p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 space-y-5">
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                            Tư duy phân tích sắc bén kết hợp tinh thần học hỏi không ngừng
+                        </h3>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Là sinh viên năm cuối chuyên ngành Tài chính - Ngân hàng tại TP. Hồ Chí Minh, tôi có niềm yêu thích đặc biệt với việc đọc hiểu báo cáo tài chính, định giá doanh nghiệp và ứng dụng công nghệ (Excel nâng cao, SQL, Python) vào tự động hóa phân tích dữ liệu.
+                        </p>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Bên cạnh kiến thức chuyên môn trên giảng đường, tôi tích cực tham gia các cuộc thi học thuật về phân tích đầu tư và các dự án nghiên cứu khoa học sinh viên để rèn luyện kỹ năng làm việc nhóm và giải quyết vấn đề thực tiễn.
+                        </p>
+
+                        <!-- Core Strengths Pills -->
+                        <div class="pt-2">
+                            <p class="text-sm font-semibold text-slate-900 dark:text-white mb-3">Điểm mạnh cốt lõi:</p>
+                            <div class="flex flex-wrap gap-2.5">
+                                <span class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-primary-600"></i> Phân tích định lượng
+                                </span>
+                                <span class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-primary-600"></i> Lập mô hình tài chính
+                                </span>
+                                <span class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-primary-600"></i> Trực quan hóa dữ liệu
+                                </span>
+                                <span class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-primary-600"></i> Thuyết trình & Phản biện
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-4 sm:gap-5">
+                        <div class="bg-slate-50 dark:bg-slate-850 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 hover:border-primary-500/50 transition-colors">
+                            <div class="w-11 h-11 rounded-2xl bg-primary-100 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center mb-4">
+                                <i data-lucide="folder-kanban" class="w-5 h-5"></i>
+                            </div>
+                            <p class="font-display font-extrabold text-3xl text-slate-900 dark:text-white">12+</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Dự án & Case Study hoàn thành</p>
+                        </div>
+
+                        <div class="bg-slate-50 dark:bg-slate-850 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 hover:border-primary-500/50 transition-colors">
+                            <div class="w-11 h-11 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+                                <i data-lucide="trophy" class="w-5 h-5"></i>
+                            </div>
+                            <p class="font-display font-extrabold text-3xl text-slate-900 dark:text-white">03</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Giải thưởng nghiên cứu & học thuật</p>
+                        </div>
+
+                        <div class="bg-slate-50 dark:bg-slate-850 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 hover:border-primary-500/50 transition-colors">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                                <i data-lucide="languages" class="w-5 h-5"></i>
+                            </div>
+                            <p class="font-display font-extrabold text-3xl text-slate-900 dark:text-white">7.5</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Chứng chỉ IELTS Academic</p>
+                        </div>
+
+                        <div class="bg-slate-50 dark:bg-slate-850 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 hover:border-primary-500/50 transition-colors">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+                                <i data-lucide="briefcase" class="w-5 h-5"></i>
+                            </div>
+                            <p class="font-display font-extrabold text-3xl text-slate-900 dark:text-white">02</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Kỳ thực tập phân tích tài chính</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SKILLS & EDUCATION SECTION ================= -->
+        <section id="skills-edu" class="py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-14">
+                    <span class="text-primary-600 dark:text-primary-400 font-semibold text-sm tracking-wider uppercase">Nền tảng & Chuyên môn</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Kỹ Năng & Học Vấn</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-4 text-base sm:text-lg">
+                        Sự kết hợp giữa đào tạo bài bản tại giảng đường và các kỹ năng thực hành hiện đại.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <!-- Column 1: Education & Experience Timeline -->
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-xl bg-primary-600 text-white flex items-center justify-center shadow-md shadow-primary-500/20">
+                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">Học Vấn & Kinh Nghiệm</h3>
+                        </div>
+
+                        <div class="relative pl-6 border-l-2 border-slate-200 dark:border-slate-800 space-y-8">
+                            <!-- Item 1 -->
+                            <div class="relative bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                                <span class="absolute -left-[33px] top-6 w-4 h-4 rounded-full bg-primary-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                                <span class="inline-block px-3 py-1 rounded-lg bg-primary-50 dark:bg-primary-950/80 text-primary-700 dark:text-primary-300 text-xs font-semibold mb-2">
+                                    2022 - 2026 (Dự kiến)
+                                </span>
+                                <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white">Đại học Kinh tế TP. Hồ Chí Minh (UEH)</h4>
+                                <p class="text-sm font-medium text-primary-600 dark:text-primary-400 mt-0.5">Cử nhân Chuyên ngành Tài chính - Ngân hàng</p>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                                    GPA: 3.85/4.0. Thành viên Ban Chuyên môn CLB Chứng khoán & Đầu tư. Đạt học bổng Khuyến khích học tập 4 học kỳ liên tiếp.
+                                </p>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="relative bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                                <span class="absolute -left-[33px] top-6 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                                <span class="inline-block px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold mb-2">
+                                    06/2025 - 09/2025
+                                </span>
+                                <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white">Thực tập sinh Phân tích Đầu tư</h4>
+                                <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400 mt-0.5">Công ty Chứng khoán ABC Việt Nam</p>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+                                    Hỗ trợ thu thập dữ liệu vĩ mô, xây dựng mô hình định giá DCF cho nhóm ngành bán lẻ và ngân hàng, viết báo cáo cập nhật kết quả kinh doanh quý.
+                                </p>
+                            </div>
+
+                            <!-- Item 3 -->
+                            <div class="relative bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                                <span class="absolute -left-[33px] top-6 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                                <span class="inline-block px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold mb-2">
+                                    2024 - 2025
+                                </span>
+                                <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white">Chứng chỉ Chuyên môn & Ngoại ngữ</h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                                    • IELTS Academic 7.5 (Listening 8.0, Reading 8.0)<br>
+                                    • Chứng chỉ MOS Excel Expert & Power BI Data Analyst Associate
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Categorized Skills -->
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
+                                <i data-lucide="cpu" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-slate-900 dark:text-white">Kỹ Năng Chuyên Môn</h3>
+                        </div>
+
+                        <!-- Skill Progress Card -->
+                        <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
+                            <!-- Skill 1 -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-200">Phân tích Tài chính & Định giá doanh nghiệp</span>
+                                    <span class="text-sm font-bold text-primary-600 dark:text-primary-400">90%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-primary-600 to-indigo-500 rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 2 -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-200">Excel Nâng cao & Financial Modeling</span>
+                                    <span class="text-sm font-bold text-primary-600 dark:text-primary-400">92%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-primary-600 to-indigo-500 rounded-full" style="width: 92%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 3 -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-200">Kế toán quản trị & Lập ngân sách</span>
+                                    <span class="text-sm font-bold text-primary-600 dark:text-primary-400">85%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-primary-600 to-indigo-500 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 4 -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-200">Phân tích dữ liệu (Power BI, SQL, Python cơ bản)</span>
+                                    <span class="text-sm font-bold text-primary-600 dark:text-primary-400">80%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-primary-600 to-indigo-500 rounded-full" style="width: 80%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill 5 -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-200">Tiếng Anh giao tiếp & Tiếng Anh thương mại</span>
+                                    <span class="text-sm font-bold text-primary-600 dark:text-primary-400">88%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-primary-600 to-indigo-500 rounded-full" style="width: 88%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Tools & Software Badges -->
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Công cụ & Phần mềm sử dụng</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Microsoft Excel (VBA)</span>
+                                    <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Power BI</span>
+                                    <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">SQL Server</span>
+                                    <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Python (Pandas)</span>
+                                    <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">FiinPro / Bloomberg</span>
+                                    <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">MISA / SAP ERP</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PROJECTS & CASE STUDIES SECTION ================= -->
+        <section id="projects" class="py-16 sm:py-24 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-10">
+                    <span class="text-primary-600 dark:text-primary-400 font-semibold text-sm tracking-wider uppercase">Sản phẩm tiêu biểu</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Dự Án & Nghiên Cứu</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-4 text-base sm:text-lg">
+                        Tổng hợp các báo cáo phân tích tài chính, đề tài nghiên cứu khoa học và dự án quản trị tiêu biểu.
+                    </p>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" id="project-filters">
+                    <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-semibold bg-primary-600 text-white shadow-sm transition-all">
+                        Tất cả
+                    </button>
+                    <button data-filter="tai-chinh" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+                        Tài chính
+                    </button>
+                    <button data-filter="quan-tri" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+                        Quản trị
+                    </button>
+                    <button data-filter="nghien-cuu" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+                        Nghiên cứu
+                    </button>
+                </div>
+
+                <!-- Projects Grid (Rendered via JS) -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <!-- Project cards injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT SECTION ================= -->
+        <section id="contact" class="py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-14">
+                    <span class="text-primary-600 dark:text-primary-400 font-semibold text-sm tracking-wider uppercase">Kết nối với tôi</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">Liên Hệ & Hợp Tác</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-4 text-base sm:text-lg">
+                        Bạn có cơ hội thực tập, dự án phân tích hay đơn giản muốn trao đổi về tài chính & dữ liệu? Hãy gửi tin nhắn cho tôi!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Contact Information Card -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-primary-600 to-indigo-700 text-white p-8 rounded-3xl shadow-xl space-y-8">
+                        <div>
+                            <h3 class="font-display font-bold text-2xl">Thông tin liên hệ</h3>
+                            <p class="text-primary-100 mt-2 text-sm leading-relaxed">
+                                Tôi luôn cố gắng phản hồi mọi email và tin nhắn trong vòng 24 giờ làm việc.
+                            </p>
+                        </div>
+
+                        <div class="space-y-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-primary-200 uppercase tracking-wider font-semibold">Email</p>
+                                    <a href="mailto:nguyenvana@example.com" class="font-medium hover:underline break-all">nguyenvana@example.com</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-primary-200 uppercase tracking-wider font-semibold">Điện thoại</p>
+                                    <a href="tel:+84901234567" class="font-medium hover:underline">+84 901 234 567</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-primary-200 uppercase tracking-wider font-semibold">Địa điểm</p>
+                                    <p class="font-medium">TP. Hồ Chí Minh, Việt Nam</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="pt-6 border-t border-white/15">
+                            <p class="text-xs text-primary-200 uppercase tracking-wider font-semibold mb-4">Mạng xã hội</p>
+                            <div class="flex items-center gap-3">
+                                <a href="https://linkedin.com" target="_blank" rel="noopener" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors" aria-label="LinkedIn">
+                                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                                </a>
+                                <a href="https://github.com" target="_blank" rel="noopener" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors" aria-label="GitHub">
+                                    <i data-lucide="github" class="w-5 h-5"></i>
+                                </a>
+                                <a href="https://facebook.com" target="_blank" rel="noopener" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors" aria-label="Facebook">
+                                    <i data-lucide="facebook" class="w-5 h-5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Contact Form -->
+                    <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <form id="contact-form" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="sender-name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Họ và tên <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="sender-name" required placeholder="VD: Trần Thị B" 
+                                           class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                                </div>
+                                <div>
+                                    <label for="sender-email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Địa chỉ Email <span class="text-rose-500">*</span></label>
+                                    <input type="email" id="sender-email" required placeholder="VD: ban@congty.com" 
+                                           class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="sender-subject" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Chủ đề</label>
+                                <input type="text" id="sender-subject" placeholder="VD: Cơ hội thực tập Phân tích Tài chính" 
+                                       class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                            </div>
+
+                            <div>
+                                <label for="sender-message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Nội dung tin nhắn <span class="text-rose-500">*</span></label>
+                                <textarea id="sender-message" rows="4" required placeholder="Nhập lời nhắn của bạn tại đây..." 
+                                          class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white font-semibold shadow-lg shadow-primary-600/20 transition-all">
+                                <span>Gửi tin nhắn</span>
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+                © 2026 <span id="footer-name" class="font-semibold text-slate-700 dark:text-slate-200">Nguyễn Văn A</span>. Thiết kế cho hồ sơ năng lực cá nhân.
+            </p>
+            <a href="#" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                <span>Lên đầu trang</span>
+                <i data-lucide="arrow-up" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ================= FLOATING "EDIT PROFILE" BUTTON ================= -->
+    <button id="open-edit-modal" aria-label="Chỉnh sửa nhanh hồ sơ" class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 px-4 py-3.5 rounded-2xl bg-slate-900 dark:bg-primary-600 hover:bg-slate-800 dark:hover:bg-primary-700 text-white font-semibold text-sm shadow-2xl hover:scale-105 transition-all">
+        <i data-lucide="user-pen" class="w-4 h-4"></i>
+        <span>Chỉnh sửa nhanh</span>
+    </button>
+
+    <!-- ================= PROJECT DETAILS MODAL ================= -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-fade-in-up">
+            <div class="relative h-56 sm:h-64 bg-slate-200 dark:bg-slate-800">
+                <img id="modal-project-img" src="" alt="Project Preview" class="w-full h-full object-cover">
+                <button id="close-project-modal" aria-label="Đóng chi tiết dự án" class="absolute top-4 right-4 p-2.5 rounded-xl bg-slate-900/70 hover:bg-slate-900 text-white backdrop-blur-md transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span id="modal-project-category" class="absolute bottom-4 left-4 px-3.5 py-1 rounded-xl bg-primary-600 text-white text-xs font-semibold shadow-md">
+                    Danh mục
+                </span>
+            </div>
+            <div class="p-6 sm:p-8 space-y-4 max-h-[65vh] overflow-y-auto">
+                <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                    <span id="modal-project-date">Thời gian</span>
+                    <span id="modal-project-role" class="font-medium text-primary-600 dark:text-primary-400">Vai trò</span>
+                </div>
+                <h3 id="modal-project-title" class="font-display font-bold text-2xl text-slate-900 dark:text-white">Tiêu đề dự án</h3>
+                <p id="modal-project-desc" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Mô tả chi tiết dự án.
+                </p>
+                <div class="bg-slate-50 dark:bg-slate-850 p-4 rounded-2xl border border-slate-200/70 dark:border-slate-800">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Kết quả & Thành tựu chính</h4>
+                    <ul id="modal-project-highlights" class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc list-inside">
+                    </ul>
+                </div>
+                <div id="modal-project-tags" class="flex flex-wrap gap-2 pt-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= EDIT PROFILE MODAL ================= -->
+    <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-fade-in-up">
+            <div class="flex items-center justify-between px-6 py-5 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-primary-100 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Tùy Chỉnh Thông Tin Nhanh</h3>
+                </div>
+                <button id="close-edit-modal" aria-label="Đóng bảng chỉnh sửa" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="edit-profile-form" class="p-6 space-y-4">
+                <div>
+                    <label for="edit-name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Họ và tên hiển thị</label>
+                    <input type="text" id="edit-name" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                </div>
+
+                <div>
+                    <label for="edit-role" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Chức danh / Tagline</label>
+                    <input type="text" id="edit-role" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                </div>
+
+                <div>
+                    <label for="edit-bio" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Giới thiệu ngắn (Hero Bio)</label>
+                    <textarea id="edit-bio" rows="3" required class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"></textarea>
+                </div>
+
+                <div>
+                    <label for="edit-avatar" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Đường dẫn ảnh đại diện (URL)</label>
+                    <input type="url" id="edit-avatar" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800">
+                    <button type="button" id="reset-profile-btn" class="text-xs font-medium text-slate-500 hover:text-rose-600 transition-colors">
+                        Khôi phục mặc định
+                    </button>
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" id="cancel-edit-btn" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-700">
+                            Hủy
+                        </button>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold shadow-md shadow-primary-500/20">
+                            Lưu thay đổi
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION ================= -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-slate-700 dark:border-slate-200 transition-all">
+        <i id="toast-icon" data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toast-message" class="text-sm font-medium">Thông báo thành công!</span>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons
+            lucide.createIcons();
+
+            // ---------------- 1. DARK / LIGHT MODE TOGGLE ----------------
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const htmlEl = document.documentElement;
+
+            // Load saved theme or system preference
+            const savedTheme = localStorage.getItem('profile-theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                htmlEl.classList.add('dark');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                const isDark = htmlEl.classList.contains('dark');
+                localStorage.setItem('profile-theme', isDark ? 'dark' : 'light');
+            });
+
+            // ---------------- 2. MOBILE NAVIGATION MENU ----------------
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // ---------------- 3. TOAST NOTIFICATION HELPER ----------------
+            const toastEl = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            let toastTimeout;
+
+            function showToast(message, isError = false) {
+                toastMsg.textContent = message;
+                const iconEl = document.getElementById('toast-icon');
+                
+                if (isError) {
+                    iconEl.setAttribute('data-lucide', 'alert-circle');
+                    iconEl.className = 'w-5 h-5 text-rose-400 dark:text-rose-600';
+                } else {
+                    iconEl.setAttribute('data-lucide', 'check-circle-2');
+                    iconEl.className = 'w-5 h-5 text-emerald-400 dark:text-emerald-600';
+                }
+                lucide.createIcons();
+
+                toastEl.classList.remove('hidden');
+                toastEl.classList.add('flex');
+
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastEl.classList.add('hidden');
+                    toastEl.classList.remove('flex');
+                }, 3500);
+            }
+
+            // ---------------- 4. PROJECTS DATA, FILTER & MODAL ----------------
+            const projectsData = [
+                {
+                    id: 1,
+                    title: "Định giá Cổ phiếu Ngành Bán lẻ (MWG)",
+                    category: "tai-chinh",
+                    categoryLabel: "Tài chính",
+                    date: "Tháng 11/2025",
+                    role: "Trưởng nhóm Phân tích",
+                    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Xây dựng mô hình chiết khấu dòng tiền (DCF) và định giá tương đối P/E, EV/EBITDA cho chuỗi bán lẻ ICT & Bách hóa.",
+                    fullDesc: "Dự án phân tích toàn diện tình hình tài chính, biên lợi nhuận gộp và tốc độ mở rộng chuỗi cửa hàng của doanh nghiệp bán lẻ hàng đầu Việt Nam giai đoạn 2021-2025, từ đó đưa ra khuyến nghị đầu tư dựa trên 3 kịch bản tăng trưởng.",
+                    highlights: [
+                        "Xây dựng mô hình dự phóng 5 năm tự động hóa trên Excel với phân tích độ nhạy (Sensitivity Analysis).",
+                        "Đạt Giải Nhì cuộc thi Phân tích Đầu tư Tài chính cấp Khoa.",
+                        "Trực quan hóa chỉ số hiệu quả hoạt động bằng Power BI Dashboard."
+                    ],
+                    tags: ["Định giá DCF", "Excel Modeling", "Phân tích ngành"]
+                },
+                {
+                    id: 2,
+                    title: "Tối ưu hóa Vốn lưu động Doanh nghiệp SME",
+                    category: "quan-tri",
+                    categoryLabel: "Quản trị",
+                    date: "Tháng 08/2025",
+                    role: "Thành viên Nghiên cứu",
+                    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Đề xuất giải pháp rút ngắn chu kỳ chuyển đổi tiền mặt (CCC) và quản trị hàng tồn kho cho doanh nghiệp phân phối.",
+                    fullDesc: "Khảo sát thực trạng quản trị khoản phải thu và hàng tồn kho tại một doanh nghiệp phân phối hàng tiêu dùng nhanh ở TP.HCM, qua đó thiết kế quy trình kiểm soát hạn mức tín dụng khách hàng.",
+                    highlights: [
+                        "Giảm thời gian thu hồi tiền hàng bình quân từ 48 ngày xuống 36 ngày theo mô hình giả lập.",
+                        "Thiết lập hệ thống cảnh báo nợ quá hạn tự động trên Excel & Google Sheets.",
+                        "Tiết kiệm ước tính 12% chi phí lãi vay ngắn hạn hàng năm."
+                    ],
+                    tags: ["Quản trị vốn lưu động", "Kế toán quản trị", "Tối ưu quy trình"]
+                },
+                {
+                    id: 3,
+                    title: "Tác động của Tín dụng Xanh đến Hiệu quả Ngân hàng",
+                    category: "nghien-cuu",
+                    categoryLabel: "Nghiên cứu",
+                    date: "Tháng 05/2025",
+                    role: "Tác giả chính",
+                    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Nghiên cứu định lượng sử dụng dữ liệu bảng (Panel Data) của 25 ngân hàng thương mại Việt Nam giai đoạn 2018-2024.",
+                    fullDesc: "Đề tài nghiên cứu khoa học sinh viên đánh giá mối tương quan giữa tỷ trọng dư nợ tín dụng xanh, thực hành ESG với tỷ suất sinh lời trên tổng tài sản (ROA) và rủi ro nợ xấu của hệ thống ngân hàng Việt Nam.",
+                    highlights: [
+                        "Xử lý dữ liệu 175 quan sát bằng mô hình hồi quy FEM/REM trên phần mềm Stata.",
+                        "Đạt Giải Khuyến khích Giải thưởng Nghiên cứu Khoa học Sinh viên cấp Trường.",
+                        "Đề xuất hàm ý chính sách thúc đẩy tài chính bền vững tại Việt Nam."
+                    ],
+                    tags: ["Nghiên cứu định lượng", "ESG & Green Finance", "Stata"]
+                },
+                {
+                    id: 4,
+                    title: "Dashboard Theo dõi Ngân sách & Chi phí Vận hành",
+                    category: "quan-tri",
+                    categoryLabel: "Quản trị",
+                    date: "Tháng 02/2025",
+                    role: "Nhà phân tích Dữ liệu",
+                    image: "https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Xây dựng hệ thống báo cáo quản trị trực quan theo thời gian thực giúp so sánh ngân sách dự toán và thực tế.",
+                    fullDesc: "Thiết kế mô hình dữ liệu chuẩn hóa từ các file xuất nhập kho và kế toán chi phí, giúp ban quản lý theo dõi biến động chi phí (Variance Analysis) theo từng phòng ban.",
+                    highlights: [
+                        "Tự động hóa 80% thời gian tổng hợp báo cáo hàng tháng bằng Power Query.",
+                        "Trực quan hóa các chỉ số KPI trọng yếu với giao diện thân thiện người dùng."
+                    ],
+                    tags: ["Power BI", "Power Query", "Budgeting"]
+                },
+                {
+                    id: 5,
+                    title: "Phân tích Danh mục Đầu tư Tối ưu Markowitz",
+                    category: "tai-chinh",
+                    categoryLabel: "Tài chính",
+                    date: "Tháng 12/2024",
+                    role: "Cá nhân",
+                    image: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Ứng dụng Python để mô phỏng đường biên hiệu quả (Efficient Frontier) cho danh mục 15 cổ phiếu VN30.",
+                    fullDesc: "Sử dụng thư viện Pandas, NumPy và SciPy để tính toán ma trận hiệp phương sai, tìm kiếm tỷ trọng phân bổ vốn tối ưu nhằm tối đa hóa chỉ số Sharpe Ratio.",
+                    highlights: [
+                        "Chạy 10,000 kịch bản mô phỏng Monte Carlo trên Python.",
+                        "So sánh hiệu suất danh mục tối ưu với chỉ số VN-Index trong giai đoạn 3 năm."
+                    ],
+                    tags: ["Python", "Quản trị danh mục", "Monte Carlo"]
+                },
+                {
+                    id: 6,
+                    title: "Hành vi Sử dụng Ví điện tử của Gen Z tại TP.HCM",
+                    category: "nghien-cuu",
+                    categoryLabel: "Nghiên cứu",
+                    date: "Tháng 09/2024",
+                    role: "Đồng tác giả",
+                    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80",
+                    shortDesc: "Khảo sát 420 người dùng trẻ nhằm đánh giá các yếu tố ảnh hưởng đến quyết định gắn bó với thanh toán không tiền mặt.",
+                    fullDesc: "Kết hợp mô hình chấp nhận công nghệ (TAM) và lý thuyết rủi ro cảm nhận để phân tích hành vi tiêu dùng tài chính số của sinh viên và nhân viên văn phòng trẻ.",
+                    highlights: [
+                        "Phân tích nhân tố khám phá EFA và mô hình cấu trúc tuyến tính PLS-SEM.",
+                        "Đăng kỷ yếu Hội thảo Khoa học Sinh viên Kinh tế trẻ."
+                    ],
+                    tags: ["Fintech", "PLS-SEM", "Khảo sát thị trường"]
+                }
+            ];
+
+            const projectsGrid = document.getElementById('projects-grid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            function renderProjects(filter = 'all') {
+                const filtered = filter === 'all' 
+                    ? projectsData 
+                    : projectsData.filter(p => p.category === filter);
+
+                projectsGrid.innerHTML = filtered.map(project => `
+                    <article class="group bg-slate-50 dark:bg-slate-850 rounded-3xl border border-slate-200/80 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="relative h-48 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                            <img src="${project.image}" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/1e293b/ffffff?text=Project+Preview';" 
+                                 alt="${project.title}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-xs font-semibold text-primary-600 dark:text-primary-400 shadow-sm">
+                                ${project.categoryLabel}
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <span class="text-xs text-slate-500 dark:text-slate-400 mb-1.5">${project.date}</span>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors line-clamp-2">
+                                ${project.title}
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 line-clamp-3 flex-1 leading-relaxed">
+                                ${project.shortDesc}
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+                                ${project.tags.map(tag => `<span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700">${tag}</span>`).join('')}
+                            </div>
+                            <button onclick="openProjectModal(${project.id})" class="mt-5 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white dark:bg-slate-800 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 text-slate-800 dark:text-slate-200 text-sm font-semibold border border-slate-200 dark:border-slate-700 transition-colors">
+                                <span>Xem chi tiết</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </article>
+                `).join('');
+
+                lucide.createIcons();
+            }
+
+            // Initial render
+            renderProjects('all');
+
+            // Filter button clicks
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-primary-600', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                    });
+                    btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                    btn.classList.add('bg-primary-600', 'text-white', 'shadow-sm');
+                    
+                    renderProjects(btn.dataset.filter);
+                });
+            });
+
+            // Project Modal Logic
+            const projectModal = document.getElementById('project-modal');
+            const closeProjectModalBtn = document.getElementById('close-project-modal');
+
+            window.openProjectModal = function(id) {
+                const project = projectsData.find(p => p.id === id);
+                if (!project) return;
+
+                document.getElementById('modal-project-img').src = project.image;
+                document.getElementById('modal-project-category').textContent = project.categoryLabel;
+                document.getElementById('modal-project-date').textContent = project.date;
+                document.getElementById('modal-project-role').textContent = `Vai trò: ${project.role}`;
+                document.getElementById('modal-project-title').textContent = project.title;
+                document.getElementById('modal-project-desc').textContent = project.fullDesc;
+
+                document.getElementById('modal-project-highlights').innerHTML = project.highlights
+                    .map(item => `<li>${item}</li>`).join('');
+
+                document.getElementById('modal-project-tags').innerHTML = project.tags
+                    .map(tag => `<span class="px-3 py-1 rounded-xl bg-primary-50 dark:bg-primary-950/70 text-primary-700 dark:text-primary-300 text-xs font-semibold">${tag}</span>`).join('');
+
+                projectModal.classList.remove('hidden');
+                projectModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            };
+
+            function closeProjectModal() {
+                projectModal.classList.add('hidden');
+                projectModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            closeProjectModalBtn.addEventListener('click', closeProjectModal);
+            projectModal.addEventListener('click', (e) => {
+                if (e.target === projectModal) closeProjectModal();
+            });
+
+            // ---------------- 5. CONTACT FORM & CV DOWNLOAD ----------------
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('sender-name').value.trim();
+                const email = document.getElementById('sender-email').value.trim();
+                const message = document.getElementById('sender-message').value.trim();
+
+                if (!name || !email || !message) {
+                    showToast('Vui lòng điền đầy đủ các trường bắt buộc (*)', true);
+                    return;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showToast('Địa chỉ email không hợp lệ. Vui lòng kiểm tra lại!', true);
+                    return;
+                }
+
+                showToast(`Cảm ơn ${name}! Tin nhắn của bạn đã được gửi thành công.`);
+                contactForm.reset();
+            });
+
+            // Download CV Action
+            document.getElementById('download-cv-btn').addEventListener('click', () => {
+                showToast('Đang chuẩn bị bản in / tải xuống CV...');
+                setTimeout(() => {
+                    window.print();
+                }, 800);
+            });
+
+            // ---------------- 6. QUICK EDIT PROFILE MODAL ----------------
+            const defaultProfile = {
+                name: 'Nguyễn Văn A',
+                role: 'Sinh viên Kinh tế & Tài chính / Người đam mê phân tích dữ liệu',
+                bio: 'Tôi đam mê việc chuyển hóa các con số tài chính phức tạp thành những chiến lược kinh doanh rõ ràng. Với nền tảng vững chắc về phân tích định lượng và tư duy quản trị, tôi luôn tìm kiếm giải pháp tối ưu cho sự tăng trưởng bền vững.',
+                avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80'
+            };
+
+            let currentProfile = JSON.parse(localStorage.getItem('custom-profile-data')) || { ...defaultProfile };
+
+            function getInitials(fullName) {
+                const parts = fullName.trim().split(/\s+/);
+                if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+                return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+            }
+
+            function applyProfileToUI(data) {
+                document.getElementById('nav-name').textContent = data.name;
+                document.getElementById('nav-initials').textContent = getInitials(data.name);
+                document.getElementById('hero-name').textContent = data.name;
+                document.getElementById('footer-name').textContent = data.name;
+                document.getElementById('hero-role').textContent = data.role;
+                document.getElementById('hero-bio').textContent = data.bio;
+                if (data.avatar) {
+                    document.getElementById('hero-avatar').src = data.avatar;
+                }
+                document.title = `Hồ Sơ Cá Nhân | ${data.name}`;
+            }
+
+            // Apply initial or saved profile
+            applyProfileToUI(currentProfile);
+
+            const editModal = document.getElementById('edit-modal');
+            const openEditBtn = document.getElementById('open-edit-modal');
+            const closeEditBtn = document.getElementById('close-edit-modal');
+            const cancelEditBtn = document.getElementById('cancel-edit-btn');
+            const resetProfileBtn = document.getElementById('reset-profile-btn');
+            const editForm = document.getElementById('edit-profile-form');
+
+            function openEditModal() {
+                document.getElementById('edit-name').value = currentProfile.name;
+                document.getElementById('edit-role').value = currentProfile.role;
+                document.getElementById('edit-bio').value = currentProfile.bio;
+                document.getElementById('edit-avatar').value = currentProfile.avatar;
+
+                editModal.classList.remove('hidden');
+                editModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeEditModal() {
+                editModal.classList.add('hidden');
+                editModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            openEditBtn.addEventListener('click', openEditModal);
+            closeEditBtn.addEventListener('click', closeEditModal);
+            cancelEditBtn.addEventListener('click', closeEditModal);
+            editModal.addEventListener('click', (e) => {
+                if (e.target === editModal) closeEditModal();
+            });
+
+            editForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                currentProfile = {
+                    name: document.getElementById('edit-name').value.trim() || defaultProfile.name,
+                    role: document.getElementById('edit-role').value.trim() || defaultProfile.role,
+                    bio: document.getElementById('edit-bio').value.trim() || defaultProfile.bio,
+                    avatar: document.getElementById('edit-avatar').value.trim() || defaultProfile.avatar
+                };
+
+                localStorage.setItem('custom-profile-data', JSON.stringify(currentProfile));
+                applyProfileToUI(currentProfile);
+                closeEditModal();
+                showToast('Đã cập nhật thông tin hồ sơ của bạn!');
+            });
+
+            resetProfileBtn.addEventListener('click', () => {
+                currentProfile = { ...defaultProfile };
+                localStorage.removeItem('custom-profile-data');
+                applyProfileToUI(currentProfile);
+                closeEditModal();
+                showToast('Đã khôi phục thông tin mặc định!');
+            });
+
+            // Close modals on Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeProjectModal();
+                    closeEditModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
