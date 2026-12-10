@@ -51,16 +51,16 @@
     <p>
       Đại học là môi trường giúp sinh viên phát triển kiến thức chuyên môn,
       kỹ năng nghề nghiệp và tư duy sáng tạo. Trong quá trình học tập,
-      Trần Huy Hoàng tham gia các môn học về lập trình, cơ sở dữ liệu,
-      mạng máy tính và phát triển phần mềm.
+      Trần Huy Hoàng tham gia các môn học về logictics và quản lý chuỗi cung ứng, cơ sở dữ liệu,
+      và quá trình xuất nhập khẩu.
     </p>
 
     <h2>Mục tiêu học tập</h2>
     <ul>
       <li>Hoàn thành chương trình đại học với kết quả tốt.</li>
-      <li>Phát triển kỹ năng lập trình và giải quyết vấn đề.</li>
+      <li>Phát triển kỹ năng của nghành và giải quyết vấn đề.</li>
       <li>Tham gia các dự án thực tế.</li>
-      <li>Xây dựng nền tảng để phát triển sự nghiệp trong lĩnh vực công nghệ.</li>
+      <li>Xây dựng nền tảng để phát triển sự nghiệp trong lĩnh vực xuất nhập khẩu.</li>
     </ul>
   </main>
 </body>
