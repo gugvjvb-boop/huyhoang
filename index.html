@@ -2,938 +2,1785 @@
 <html lang="vi" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bảng Tuần Hoàn Các Nguyên Tố Hóa Học (118 Nguyên Tố)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEON ARCADE HUB - Cổng Game Kinh Điển</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Orbitron & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    gridTemplateColumns: {
-                        '18': 'repeat(18, minmax(58px, 1fr))',
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        /* Tùy chỉnh thanh cuộn mượt mà */
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-pink: #ff007f;
+            --neon-purple: #b537f2;
+            --neon-green: #00ff88;
+            --neon-yellow: #ffe600;
+            --bg-dark: #070913;
+            --card-bg: #101426;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(181, 55, 242, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(0, 243, 255, 0.12) 0%, transparent 40%),
+                linear-gradient(rgba(16, 20, 38, 0.85) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16, 20, 38, 0.85) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .font-arcade {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Neon Glow Effects */
+        .neon-text-cyan {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.6), 0 0 20px rgba(0, 243, 255, 0.4);
+        }
+
+        .neon-text-pink {
+            color: var(--neon-pink);
+            text-shadow: 0 0 8px rgba(255, 0, 127, 0.6), 0 0 20px rgba(255, 0, 127, 0.4);
+        }
+
+        .neon-border-cyan {
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.15), inset 0 0 15px rgba(0, 243, 255, 0.05);
+        }
+
+        .game-card {
+            background: linear-gradient(145deg, rgba(20, 25, 48, 0.9), rgba(11, 14, 28, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .game-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 30px -5px rgba(0, 243, 255, 0.25);
+        }
+
+        .btn-neon {
+            background: linear-gradient(90deg, #00f3ff, #b537f2);
+            color: #05070e;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+        }
+
+        .btn-neon:hover {
+            filter: brightness(1.15);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.7);
+            transform: scale(1.02);
+        }
+
+        .btn-neon:active {
+            transform: scale(0.97);
+        }
+
+        /* Memory Card Flip Animation */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Canvas Container */
+        #game-canvas {
+            background-color: #050711;
+            border-radius: 0.75rem;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0, 243, 255, 0.2);
+            touch-action: none;
+        }
+
+        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
-            height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.1);
-            border-radius: 4px;
+            background: #070913;
         }
         ::-webkit-scrollbar-thumb {
-            background: rgba(100, 116, 139, 0.5);
+            background: #1e293b;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: rgba(100, 116, 139, 0.8);
+            background: var(--neon-cyan);
         }
 
-        /* Hiệu ứng thẻ nguyên tố */
-        .element-card {
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            user-select: none;
+        /* Touch D-pad styling */
+        .dpad-btn {
+            background: rgba(30, 41, 59, 0.75);
+            border: 1px solid rgba(0, 243, 255, 0.35);
+            backdrop-filter: blur(4px);
+            active:scale-95;
+            transition: background 0.1s;
         }
-        .element-card:hover {
-            transform: scale(1.18);
-            z-index: 30;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-        }
-        .element-dimmed {
-            opacity: 0.2;
-            filter: grayscale(70%);
-            transform: scale(0.96);
-        }
-        .element-dimmed:hover {
-            opacity: 0.85;
-            filter: grayscale(0%);
-            transform: scale(1.1);
-        }
-
-        /* Animation cho Modal */
-        @keyframes modalFadeIn {
-            from { opacity: 0; transform: scale(0.95) translateY(10px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .modal-animate {
-            animation: modalFadeIn 0.25s ease-out forwards;
+        .dpad-btn:active {
+            background: rgba(0, 243, 255, 0.35);
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.6);
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+<body class="min-h-screen flex flex-col">
 
-    <!-- Thanh điều hướng & Công cụ tìm kiếm -->
-    <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-        <div class="max-w-[1600px] mx-auto px-4 py-3 sm:px-6">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                
-                <!-- Tiêu đề & Logo -->
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white font-bold text-xl shadow-lg">
-                            <i class="fa-solid fa-atom fa-spin" style="--fa-animation-duration: 12s;"></i>
-                        </div>
-                        <div>
-                            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-indigo-400 dark:to-cyan-300 bg-clip-text text-transparent">
-                                Bảng Tuần Hoàn Hóa Học
-                            </h1>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                                Đầy đủ 118 nguyên tố • Chuẩn IUPAC & Tiếng Việt
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Nút chuyển đổi giao diện Sáng/Tối trên Mobile -->
-                    <button id="themeToggleMobile" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="Đổi giao diện">
-                        <i class="fa-solid fa-sun dark:hidden text-amber-500"></i>
-                        <i class="fa-solid fa-moon hidden dark:inline text-indigo-400"></i>
-                    </button>
+    <!-- HEADER / NAVBAR -->
+    <header class="sticky top-0 z-40 bg-[#070913]/90 backdrop-blur-md border-b border-cyan-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Logo -->
+            <div onclick="goHome()" class="flex items-center gap-3 cursor-pointer group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/30 group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-gamepad text-slate-950 text-xl sm:text-2xl"></i>
                 </div>
-
-                <!-- Thanh tìm kiếm & Bộ lọc trạng thái -->
-                <div class="flex flex-wrap items-center gap-2.5 flex-1 lg:max-w-2xl lg:justify-end">
-                    <!-- Ô tìm kiếm -->
-                    <div class="relative flex-1 min-w-[220px]">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                        <input 
-                            type="text" 
-                            id="searchInput" 
-                            placeholder="Tìm tên, ký hiệu (Fe, Vàng) hoặc số hiệu (26)..." 
-                            class="w-full pl-10 pr-9 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
-                        >
-                        <button id="clearSearch" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-                            <i class="fa-solid fa-circle-xmark"></i>
-                        </button>
-                    </div>
-
-                    <!-- Bộ lọc trạng thái vật chất -->
-                    <select id="stateFilter" class="px-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
-                        <option value="all">Tất cả trạng thái (25°C)</option>
-                        <option value="Rắn">🧱 Thể Rắn (Solid)</option>
-                        <option value="Lỏng">💧 Thể Lỏng (Liquid)</option>
-                        <option value="Khí">💨 Thể Khí (Gas)</option>
-                        <option value="Nhân tạo">⚛️ Tổng hợp / Chưa rõ</option>
-                    </select>
-
-                    <!-- Nút đặt lại bộ lọc -->
-                    <button id="resetFilters" class="px-3.5 py-2 text-sm font-medium rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-rotate-left text-xs"></i>
-                        <span>Đặt lại</span>
-                    </button>
-
-                    <!-- Nút chuyển đổi giao diện Sáng/Tối Desktop -->
-                    <button id="themeToggleDesktop" class="hidden lg:flex p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Chuyển chế độ Sáng / Tối">
-                        <i class="fa-solid fa-sun dark:hidden text-amber-500"></i>
-                        <i class="fa-solid fa-moon hidden dark:inline text-indigo-400"></i>
-                    </button>
+                <div>
+                    <h1 class="font-arcade text-lg sm:text-2xl font-black tracking-wider neon-text-cyan leading-none">NEON<span class="neon-text-pink">HUB</span></h1>
+                    <p class="text-[10px] sm:text-xs text-slate-400 tracking-widest uppercase">Arcade Portal</p>
                 </div>
             </div>
 
-            <!-- Chú giải nhóm nguyên tố (Bộ lọc tương tác) -->
-            <div id="categoryLegend" class="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/70 flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <!-- Các nút nhóm nguyên tố sẽ được render tự động bằng JS -->
+            <!-- Stats & Sound Toggle -->
+            <div class="flex items-center gap-2 sm:gap-5">
+                <!-- Total Score Badge -->
+                <div class="hidden md:flex items-center gap-3 bg-slate-900/90 border border-purple-500/30 px-4 py-1.5 rounded-xl">
+                    <i class="fa-solid fa-trophy text-yellow-400"></i>
+                    <div>
+                        <div class="text-[10px] text-slate-400 uppercase font-semibold">Tổng điểm tích lũy</div>
+                        <div id="header-total-score" class="font-arcade text-sm font-bold text-yellow-300">0</div>
+                    </div>
+                </div>
+
+                <!-- Sound Toggle Button -->
+                <button id="btn-sound-toggle" onclick="toggleSound()" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-900 border border-cyan-500/30 hover:border-cyan-400 flex items-center justify-center text-cyan-400 transition-all" title="Bật/Tắt âm thanh">
+                    <i id="sound-icon" class="fa-solid fa-volume-high text-lg"></i>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Khu vực nội dung chính: Bảng tuần hoàn -->
-    <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-5 flex flex-col justify-center">
-        
-        <!-- Thông báo hướng dẫn cuộn ngang trên màn hình nhỏ -->
-        <div class="xl:hidden mb-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 px-3 py-1.5 rounded-lg">
-            <span><i class="fa-solid fa-hand-pointer mr-1.5 text-indigo-500"></i>Nhấp vào nguyên tố để xem chi tiết</span>
-            <span>Vuốt ngang để xem toàn bảng <i class="fa-solid fa-arrows-left-right ml-1"></i></span>
-        </div>
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-        <!-- Khung chứa lưới Bảng tuần hoàn (cho phép cuộn ngang trên mobile/tablet) -->
-        <div class="w-full overflow-x-auto pb-4 pt-2 px-1">
-            <div class="min-w-[1120px] mx-auto">
-                
-                <!-- Nhãn số thứ tự Cột (Nhóm IA - VIIIA) -->
-                <div class="grid grid-cols-18 gap-1.5 mb-1.5 text-center text-[11px] font-bold text-slate-400 dark:text-slate-500 select-none">
-                    <div>1<br><span class="text-[9px] font-normal">IA</span></div>
-                    <div>2<br><span class="text-[9px] font-normal">IIA</span></div>
-                    <div>3<br><span class="text-[9px] font-normal">IIIB</span></div>
-                    <div>4<br><span class="text-[9px] font-normal">IVB</span></div>
-                    <div>5<br><span class="text-[9px] font-normal">VB</span></div>
-                    <div>6<br><span class="text-[9px] font-normal">VIB</span></div>
-                    <div>7<br><span class="text-[9px] font-normal">VIIB</span></div>
-                    <div>8<br><span class="text-[9px] font-normal">VIIIB</span></div>
-                    <div>9<br><span class="text-[9px] font-normal">VIIIB</span></div>
-                    <div>10<br><span class="text-[9px] font-normal">VIIIB</span></div>
-                    <div>11<br><span class="text-[9px] font-normal">IB</span></div>
-                    <div>12<br><span class="text-[9px] font-normal">IIB</span></div>
-                    <div>13<br><span class="text-[9px] font-normal">IIIA</span></div>
-                    <div>14<br><span class="text-[9px] font-normal">IVA</span></div>
-                    <div>15<br><span class="text-[9px] font-normal">VA</span></div>
-                    <div>16<br><span class="text-[9px] font-normal">VIA</span></div>
-                    <div>17<br><span class="text-[9px] font-normal">VIIA</span></div>
-                    <div>18<br><span class="text-[9px] font-normal">VIIIA</span></div>
-                </div>
-
-                <!-- Lưới 18 cột chính của Bảng tuần hoàn -->
-                <div id="periodicGrid" class="grid grid-cols-18 gap-1.5 relative">
-                    <!-- 118 nguyên tố & 2 ô đánh dấu Lanthanide/Actinide sẽ được render tại đây -->
-                </div>
-            </div>
-        </div>
-
-        <!-- Thống kê nhanh bên dưới bảng -->
-        <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800/80 pt-3">
-            <div id="filterStatusText">Hiển thị toàn bộ <strong class="text-slate-700 dark:text-slate-200">118</strong> nguyên tố hóa học.</div>
-            <div class="flex items-center gap-4">
-                <span><span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-1"></span>Rắn</span>
-                <span><span class="inline-block w-2 h-2 rounded-full bg-blue-500 mr-1"></span>Lỏng</span>
-                <span><span class="inline-block w-2 h-2 rounded-full bg-amber-500 mr-1"></span>Khí</span>
-                <span><span class="inline-block w-2 h-2 rounded-full bg-purple-500 mr-1"></span>Nhân tạo</span>
-            </div>
-        </div>
-    </main>
-
-    <!-- Hộp thoại (Modal) hiển thị thông tin chi tiết nguyên tố -->
-    <div id="elementModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" aria-modal="true" role="dialog">
-        <div id="modalContent" class="modal-animate relative w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+        <!-- VIEW 1: GAME HUB LOBBY -->
+        <section id="hub-view" class="space-y-8 transition-opacity duration-300">
             
-            <!-- Header của Modal với màu động theo nhóm nguyên tố -->
-            <div id="modalHeaderBanner" class="p-6 text-white relative overflow-hidden">
-                <!-- Họa tiết nền mờ -->
-                <div id="modalBgSymbol" class="absolute -right-4 -bottom-8 text-9xl font-black opacity-15 select-none pointer-events-none">
-                    Fe
-                </div>
-
-                <div class="flex items-start justify-between relative z-10">
-                    <div class="flex items-center gap-4 sm:gap-5">
-                        <!-- Ô biểu tượng nguyên tố lớn -->
-                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex flex-col items-center justify-center shadow-inner">
-                            <span id="modalAtomicNumber" class="text-xs sm:text-sm font-mono font-bold opacity-90">26</span>
-                            <span id="modalSymbol" class="text-3xl sm:text-4xl font-extrabold tracking-tight my-0.5">Fe</span>
-                            <span id="modalAtomicMass" class="text-[11px] font-mono opacity-90">55.845</span>
-                        </div>
-
-                        <!-- Tên và phân loại -->
-                        <div>
-                            <span id="modalCategoryBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-black/25 backdrop-blur-sm mb-1.5">
-                                Kim loại chuyển tiếp
-                            </span>
-                            <h2 id="modalNameVi" class="text-2xl sm:text-3xl font-extrabold tracking-tight">Sắt</h2>
-                            <p id="modalNameEn" class="text-sm sm:text-base font-medium opacity-90">Tên quốc tế: Iron</p>
-                        </div>
-                    </div>
-
-                    <!-- Nút đóng Modal -->
-                    <button id="closeModalBtn" class="w-9 h-9 rounded-xl bg-black/20 hover:bg-black/40 text-white flex items-center justify-center transition" aria-label="Đóng">
-                        <i class="fa-solid fa-xmark text-lg"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Nội dung chi tiết bên trong Modal -->
-            <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
-                
-                <!-- Lưới thông số kỹ thuật -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70">
-                        <div class="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Số hiệu nguyên tử (Z)</div>
-                        <div id="modalZVal" class="font-mono font-bold text-base text-slate-800 dark:text-slate-100">26</div>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70">
-                        <div class="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Nguyên tử khối (u)</div>
-                        <div id="modalMassVal" class="font-mono font-bold text-base text-slate-800 dark:text-slate-100">55.845</div>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70">
-                        <div class="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Trạng thái (ở 25°C)</div>
-                        <div id="modalStateVal" class="font-bold text-base text-slate-800 dark:text-slate-100">Rắn</div>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70">
-                        <div class="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Chu kỳ</div>
-                        <div id="modalPeriodVal" class="font-bold text-base text-slate-800 dark:text-slate-100">Chu kỳ 4</div>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70">
-                        <div class="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Nhóm / Phân nhóm</div>
-                        <div id="modalGroupVal" class="font-bold text-base text-slate-800 dark:text-slate-100">Nhóm 8 (VIIIB)</div>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70">
-                        <div class="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Phân lớp (Block)</div>
-                        <div id="modalBlockVal" class="font-mono font-bold text-base text-slate-800 dark:text-slate-100">Khối d</div>
-                    </div>
-                </div>
-
-                <!-- Cấu hình Electron & Phân bố lớp vỏ -->
-                <div class="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/50">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                            <i class="fa-solid fa-orbit mr-1.5"></i>Cấu hình Electron
-                        </span>
-                        <span id="modalShellsVal" class="text-xs font-mono text-slate-500 dark:text-slate-400">Lớp e: 2, 8, 14, 2</span>
-                    </div>
-                    <div id="modalElectronConfig" class="font-mono text-base sm:text-lg font-semibold text-slate-800 dark:text-slate-100">
-                        [Ar] 3d⁶ 4s²
-                    </div>
-                </div>
-
-                <!-- Mô tả & Ứng dụng thực tế -->
-                <div class="space-y-2">
-                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                        <i class="fa-solid fa-flask-vial text-indigo-500"></i> Đặc điểm & Ứng dụng thực tiễn
-                    </h3>
-                    <p id="modalDescription" class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200/60 dark:border-slate-800">
-                        Mô tả chi tiết về nguyên tố...
+            <!-- Hero Banner & Mobile Total Score -->
+            <div class="relative rounded-2xl overflow-hidden neon-border-cyan bg-gradient-to-r from-[#0d1226] via-[#151230] to-[#0d1226] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-3 text-center md:text-left max-w-xl">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+                        <i class="fa-solid fa-bolt mr-1"></i> CHƠI NGAY KHÔNG CẦN CÀI ĐẶT
+                    </span>
+                    <h2 class="font-arcade text-2xl sm:text-4xl font-black text-white leading-tight">
+                        THẾ GIỚI GAME <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-yellow-300">RETRO NEON</span>
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        Trải nghiệm bộ sưu tập các tựa game arcade kinh điển được làm mới với đồ họa ánh sáng rực rỡ và âm thanh điện tử sống động.
                     </p>
                 </div>
 
-                <!-- Điều hướng nguyên tố trước / sau -->
-                <div class="pt-2 flex items-center justify-between border-t border-slate-200 dark:border-slate-800">
-                    <button id="prevElementBtn" class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-2">
-                        <i class="fa-solid fa-arrow-left"></i>
-                        <span id="prevElementLabel">Trước</span>
+                <!-- Stats Summary Box -->
+                <div class="flex gap-4 w-full md:w-auto justify-center">
+                    <div class="bg-slate-950/70 border border-cyan-500/30 rounded-2xl p-4 text-center min-w-[130px]">
+                        <div class="text-xs text-slate-400 mb-1">Tổng Điểm</div>
+                        <div id="hero-total-score" class="font-arcade text-xl sm:text-2xl font-bold text-cyan-400">0</div>
+                    </div>
+                    <div class="bg-slate-950/70 border border-pink-500/30 rounded-2xl p-4 text-center min-w-[130px]">
+                        <div class="text-xs text-slate-400 mb-1">Trò Chơi</div>
+                        <div class="font-arcade text-xl sm:text-2xl font-bold text-pink-400">04</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search & Category Filter Bar -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-between items-center">
+                <!-- Category Pills -->
+                <div class="flex flex-wrap gap-2 w-full sm:w-auto justify-center sm:justify-start" id="category-filters">
+                    <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/25 transition-all">
+                        Tất cả
                     </button>
-                    <button id="nextElementBtn" class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-2">
-                        <span id="nextElementLabel">Tiếp</span>
-                        <i class="fa-solid fa-arrow-right"></i>
+                    <button onclick="filterCategory('action')" data-cat="action" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/40 transition-all">
+                        Hành động
+                    </button>
+                    <button onclick="filterCategory('arcade')" data-cat="arcade" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/40 transition-all">
+                        Kinh điển
+                    </button>
+                    <button onclick="filterCategory('puzzle')" data-cat="puzzle" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/40 transition-all">
+                        Trí tuệ
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full sm:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="search-input" oninput="renderGameGrid()" placeholder="Tìm kiếm trò chơi..." 
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-500">
+                </div>
+            </div>
+
+            <!-- Game Cards Grid -->
+            <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Cards will be dynamically injected here -->
+            </div>
+
+        </section>
+
+        <!-- VIEW 2: ACTIVE GAME ARENA -->
+        <section id="arena-view" class="hidden space-y-5">
+            <!-- Arena Top Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/90 border border-cyan-500/30 p-3 sm:p-4 rounded-2xl">
+                <button onclick="goHome()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold flex items-center gap-2 transition-colors">
+                    <i class="fa-solid fa-arrow-left text-cyan-400"></i>
+                    <span>Danh sách</span>
+                </button>
+
+                <div class="flex items-center gap-2.5">
+                    <span id="arena-game-icon" class="text-xl"></span>
+                    <h2 id="arena-game-title" class="font-arcade text-base sm:text-xl font-bold text-white tracking-wide">TÊN GAME</h2>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="btn-pause" onclick="togglePauseGame()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-500/50 hover:bg-amber-500/30 text-amber-300 text-sm font-semibold flex items-center gap-1.5 transition-all">
+                        <i id="pause-icon" class="fa-solid fa-pause"></i>
+                        <span id="pause-text" class="hidden sm:inline">Tạm dừng</span>
+                    </button>
+                    <button onclick="restartCurrentGame()" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500/50 hover:bg-cyan-500/30 text-cyan-300 text-sm font-semibold flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span class="hidden sm:inline">Chơi lại</span>
                     </button>
                 </div>
             </div>
-        </div>
-    </div>
 
+            <!-- Main Arena Layout: Canvas/Board + Info Sidebar -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Game Stage (8 cols on lg) -->
+                <div class="lg:col-span-8 flex flex-col items-center">
+                    <!-- Score HUD above canvas -->
+                    <div class="w-full max-w-[600px] flex justify-between items-center mb-3 px-2">
+                        <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-4 py-1.5 rounded-xl">
+                            <span class="text-xs text-slate-400 uppercase">Điểm:</span>
+                            <span id="hud-score" class="font-arcade text-lg font-bold text-cyan-400">0</span>
+                        </div>
+                        <div id="hud-extra" class="hidden items-center gap-2 bg-slate-900/90 border border-slate-800 px-4 py-1.5 rounded-xl">
+                            <span id="hud-extra-label" class="text-xs text-slate-400 uppercase">Mạng:</span>
+                            <span id="hud-extra-val" class="font-arcade text-lg font-bold text-pink-400">3</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-4 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-crown text-yellow-400 text-xs"></i>
+                            <span class="text-xs text-slate-400 uppercase">Kỷ lục:</span>
+                            <span id="hud-highscore" class="font-arcade text-lg font-bold text-yellow-400">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Wrapper (for Canvas games) -->
+                    <div id="canvas-wrapper" class="relative w-full max-w-[600px] aspect-[4/3] rounded-2xl overflow-hidden neon-border-cyan bg-[#050711]">
+                        <canvas id="game-canvas" class="w-full h-full block"></canvas>
+
+                        <!-- Overlay Screen (Start / Pause / Game Over) -->
+                        <div id="game-overlay" class="absolute inset-0 bg-[#050711]/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-20">
+                            <div id="overlay-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-pink-500/20 text-pink-400 border border-pink-500/40 mb-3">
+                                SẴN SÀNG
+                            </div>
+                            <h3 id="overlay-title" class="font-arcade text-2xl sm:text-4xl font-black text-white mb-2 neon-text-cyan">
+                                BẮT ĐẦU CHƠI
+                            </h3>
+                            <p id="overlay-subtitle" class="text-slate-300 text-sm sm:text-base max-w-md mb-6">
+                                Nhấn nút bên dưới hoặc phím Space để bắt đầu thử thách!
+                            </p>
+                            <div id="overlay-score-box" class="hidden mb-6 bg-slate-900/90 border border-cyan-500/30 px-6 py-3 rounded-2xl">
+                                <div class="text-xs text-slate-400 uppercase">Điểm đạt được</div>
+                                <div id="overlay-final-score" class="font-arcade text-3xl font-black text-yellow-400">0</div>
+                            </div>
+                            <button id="overlay-action-btn" onclick="handleOverlayAction()" class="btn-neon px-8 py-3.5 rounded-xl font-arcade text-sm sm:text-base tracking-wider uppercase cursor-pointer">
+                                CHƠI NGAY
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Memory Game Board Container (Hidden for Canvas games) -->
+                    <div id="memory-wrapper" class="hidden w-full max-w-[600px] rounded-2xl neon-border-cyan bg-[#080b1a] p-4 sm:p-6">
+                        <!-- Difficulty & Stats Bar -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800">
+                            <div class="flex gap-1.5">
+                                <button onclick="setMemoryDifficulty('easy')" id="mem-diff-easy" class="mem-diff-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950">Dễ (4x3)</button>
+                                <button onclick="setMemoryDifficulty('medium')" id="mem-diff-medium" class="mem-diff-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Vừa (4x4)</button>
+                                <button onclick="setMemoryDifficulty('hard')" id="mem-diff-hard" class="mem-diff-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Khó (5x4)</button>
+                            </div>
+                            <div class="flex items-center gap-4 text-xs sm:text-sm">
+                                <span class="text-slate-400">Thời gian: <strong id="mem-timer" class="text-cyan-400 font-arcade">00:00</strong></span>
+                                <span class="text-slate-400">Lượt lật: <strong id="mem-moves" class="text-pink-400 font-arcade">0</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Cards Grid -->
+                        <div id="memory-grid" class="grid grid-cols-4 gap-2.5 sm:gap-3.5">
+                            <!-- Cards generated via JS -->
+                        </div>
+
+                        <!-- Memory Win Banner -->
+                        <div id="memory-win-banner" class="hidden mt-5 p-4 rounded-xl bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/50 text-center">
+                            <h4 class="font-arcade text-lg font-bold text-yellow-300 mb-1">🎉 HOÀN THÀNH XUẤT SẮC!</h4>
+                            <p id="memory-win-stats" class="text-xs sm:text-sm text-slate-200 mb-3"></p>
+                            <button onclick="initMemoryGame()" class="btn-neon px-5 py-2 rounded-xl text-xs font-arcade uppercase">Chơi ván mới</button>
+                        </div>
+                    </div>
+
+                    <!-- ON-SCREEN TOUCH CONTROLS (Adaptive per game) -->
+                    <div id="touch-controls-container" class="w-full max-w-[600px] mt-4">
+                        <!-- 4-Way D-Pad for Snake -->
+                        <div id="touch-dpad" class="hidden flex-col items-center gap-2 select-none">
+                            <button onpointerdown="triggerControl('UP')" class="dpad-btn w-16 h-14 rounded-xl flex items-center justify-center text-cyan-400 text-xl">
+                                <i class="fa-solid fa-chevron-up"></i>
+                            </button>
+                            <div class="flex gap-3">
+                                <button onpointerdown="triggerControl('LEFT')" class="dpad-btn w-16 h-14 rounded-xl flex items-center justify-center text-cyan-400 text-xl">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <button onpointerdown="triggerControl('DOWN')" class="dpad-btn w-16 h-14 rounded-xl flex items-center justify-center text-cyan-400 text-xl">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
+                                <button onpointerdown="triggerControl('RIGHT')" class="dpad-btn w-16 h-14 rounded-xl flex items-center justify-center text-cyan-400 text-xl">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Left / Right Controls for Breakout -->
+                        <div id="touch-lr" class="hidden grid-cols-2 gap-4 select-none">
+                            <button id="btn-touch-left" class="dpad-btn h-16 rounded-2xl flex items-center justify-center text-cyan-400 text-2xl gap-2 font-arcade text-sm">
+                                <i class="fa-solid fa-arrow-left"></i> TRÁI
+                            </button>
+                            <button id="btn-touch-right" class="dpad-btn h-16 rounded-2xl flex items-center justify-center text-cyan-400 text-2xl gap-2 font-arcade text-sm">
+                                PHẢI <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Flap / Jump Button for Flappy Cyber -->
+                        <div id="touch-flap" class="hidden justify-center select-none">
+                            <button onpointerdown="triggerControl('ACTION')" class="w-full h-16 rounded-2xl bg-gradient-to-r from-pink-600/40 to-purple-600/40 border border-pink-500/60 active:scale-95 text-pink-300 font-arcade text-base tracking-wider flex items-center justify-center gap-3 shadow-lg shadow-pink-500/20">
+                                <i class="fa-solid fa-jet-fighter-up text-xl"></i> BAY LÊN (CHẠM)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar: Instructions & Leaderboard (4 cols on lg) -->
+                <div class="lg:col-span-4 space-y-5">
+                    <!-- Controls Guide Card -->
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+                        <h3 class="font-arcade text-sm font-bold text-cyan-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info"></i> Hướng dẫn cách chơi
+                        </h3>
+                        <p id="arena-instructions" class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Mô tả cách chơi sẽ hiển thị ở đây.
+                        </p>
+                        <div id="arena-keybinds" class="space-y-2 border-t border-slate-800 pt-3 text-xs text-slate-400">
+                            <!-- Keybinds injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Local Top Scores Card -->
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+                        <h3 class="font-arcade text-sm font-bold text-yellow-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-ranking-star"></i> Bảng xếp hạng cá nhân
+                        </h3>
+                        <ul id="arena-leaderboard" class="space-y-2 text-sm">
+                            <!-- Top 5 scores injected dynamically -->
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800/80 py-6 mt-12 text-center text-xs text-slate-500">
+        <p>NEON ARCADE HUB &copy; 2026 • Trải nghiệm giải trí Retro trực tiếp trên trình duyệt</p>
+    </footer>
+
+    <!-- JAVASCRIPT ENGINE -->
     <script>
-        /**
-         * ĐỊNH NGHĨA CÁC NHÓM NGUYÊN TỐ HÓA HỌC & BẢNG MÀU PHÂN LOẠI
-         */
-        const CATEGORIES = {
-            'nonmetal': {
-                name: 'Phi kim hoạt động',
-                cardClass: 'bg-emerald-100/90 dark:bg-emerald-950/80 border-emerald-400 dark:border-emerald-600 text-emerald-950 dark:text-emerald-100',
-                badgeClass: 'bg-emerald-600 text-white',
-                bannerClass: 'from-emerald-600 to-teal-700',
-                dotColor: 'bg-emerald-500'
-            },
-            'noble-gas': {
-                name: 'Khí hiếm',
-                cardClass: 'bg-cyan-100/90 dark:bg-cyan-950/80 border-cyan-400 dark:border-cyan-600 text-cyan-950 dark:text-cyan-100',
-                badgeClass: 'bg-cyan-600 text-white',
-                bannerClass: 'from-cyan-600 to-sky-700',
-                dotColor: 'bg-cyan-500'
-            },
-            'alkali-metal': {
-                name: 'Kim loại kiềm',
-                cardClass: 'bg-rose-100/90 dark:bg-rose-950/80 border-rose-400 dark:border-rose-600 text-rose-950 dark:text-rose-100',
-                badgeClass: 'bg-rose-600 text-white',
-                bannerClass: 'from-rose-600 to-red-700',
-                dotColor: 'bg-rose-500'
-            },
-            'alkaline-earth': {
-                name: 'Kim loại kiềm thổ',
-                cardClass: 'bg-orange-100/90 dark:bg-orange-950/80 border-orange-400 dark:border-orange-600 text-orange-950 dark:text-orange-100',
-                badgeClass: 'bg-orange-600 text-white',
-                bannerClass: 'from-orange-500 to-amber-700',
-                dotColor: 'bg-orange-500'
-            },
-            'metalloid': {
-                name: 'Á kim',
-                cardClass: 'bg-teal-100/90 dark:bg-teal-950/80 border-teal-400 dark:border-teal-600 text-teal-950 dark:text-teal-100',
-                badgeClass: 'bg-teal-600 text-white',
-                bannerClass: 'from-teal-600 to-emerald-700',
-                dotColor: 'bg-teal-500'
-            },
-            'halogen': {
-                name: 'Halogen',
-                cardClass: 'bg-lime-100/90 dark:bg-lime-950/80 border-lime-400 dark:border-lime-600 text-lime-950 dark:text-lime-100',
-                badgeClass: 'bg-lime-600 text-white',
-                bannerClass: 'from-lime-600 to-green-700',
-                dotColor: 'bg-lime-500'
-            },
-            'transition-metal': {
-                name: 'Kim loại chuyển tiếp',
-                cardClass: 'bg-blue-100/90 dark:bg-blue-950/80 border-blue-400 dark:border-blue-600 text-blue-950 dark:text-blue-100',
-                badgeClass: 'bg-blue-600 text-white',
-                bannerClass: 'from-blue-600 to-indigo-700',
-                dotColor: 'bg-blue-500'
-            },
-            'post-transition': {
-                name: 'Kim loại yếu (Sau chuyển tiếp)',
-                cardClass: 'bg-indigo-100/90 dark:bg-indigo-950/80 border-indigo-400 dark:border-indigo-600 text-indigo-950 dark:text-indigo-100',
-                badgeClass: 'bg-indigo-600 text-white',
-                bannerClass: 'from-indigo-600 to-violet-700',
-                dotColor: 'bg-indigo-500'
-            },
-            'lanthanide': {
-                name: 'Họ Lanthanide',
-                cardClass: 'bg-fuchsia-100/90 dark:bg-fuchsia-950/80 border-fuchsia-400 dark:border-fuchsia-600 text-fuchsia-950 dark:text-fuchsia-100',
-                badgeClass: 'bg-fuchsia-600 text-white',
-                bannerClass: 'from-fuchsia-600 to-purple-700',
-                dotColor: 'bg-fuchsia-500'
-            },
-            'actinide': {
-                name: 'Họ Actinide',
-                cardClass: 'bg-purple-100/90 dark:bg-purple-950/80 border-purple-400 dark:border-purple-600 text-purple-950 dark:text-purple-100',
-                badgeClass: 'bg-purple-600 text-white',
-                bannerClass: 'from-purple-600 to-pink-700',
-                dotColor: 'bg-purple-500'
-            },
-            'unknown': {
-                name: 'Chưa xác định tính chất',
-                cardClass: 'bg-slate-200/90 dark:bg-slate-800/90 border-slate-400 dark:border-slate-600 text-slate-900 dark:text-slate-100',
-                badgeClass: 'bg-slate-600 text-white',
-                bannerClass: 'from-slate-600 to-slate-800',
-                dotColor: 'bg-slate-500'
+        /* =========================================================================
+           1. WEB AUDIO API SYNTHESIZER (Retro Arcade Sound Effects)
+        ========================================================================= */
+        class ArcadeAudio {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
             }
-        };
 
-        /**
-         * DỮ LIỆU ĐẦY ĐỦ 118 NGUYÊN TỐ HÓA HỌC
-         * Cấu trúc mảng: [z, sym, nameVi, nameEn, mass, cat, period, group, col, row, state, config, desc]
-         */
-        const RAW_ELEMENTS = [
-            [1, "H", "Hiđro", "Hydrogen", "1.008", "nonmetal", 1, "1 (IA)", 1, 1, "Khí", "1s¹", "Nguyên tố nhẹ nhất và phổ biến nhất trong vũ trụ (~75% khối lượng). Là thành phần chính của nước, hợp chất hữu cơ, nhiên liệu tên lửa và pin nhiên liệu sạch."],
-            [2, "He", "Heli", "Helium", "4.0026", "noble-gas", 1, "18 (VIIIA)", 18, 1, "Khí", "1s²", "Khí hiếm nhẹ thứ hai, không cháy, có nhiệt độ sôi thấp nhất (-268.9°C). Dùng làm chất làm lạnh siêu dẫn trong máy chụp cộng hưởng từ (MRI), khinh khí cầu và hàn hồ quang."],
-            [3, "Li", "Liti", "Lithium", "6.94", "alkali-metal", 2, "1 (IA)", 1, 2, "Rắn", "[He] 2s¹", "Kim loại nhẹ nhất trong tất cả các chất rắn. Là thành phần cốt lõi của pin Lithium-ion cho điện thoại, laptop, xe điện và hợp kim hàng không siêu nhẹ."],
-            [4, "Be", "Berili", "Beryllium", "9.0122", "alkaline-earth", 2, "2 (IIA)", 2, 2, "Rắn", "[He] 2s²", "Kim loại kiềm thổ cứng, nhẹ, điểm nóng chảy cao và trong suốt với tia X. Dùng làm cửa sổ ống phát tia X, linh kiện vệ tinh, kính viễn vọng không gian James Webb."],
-            [5, "B", "Bo", "Boron", "10.81", "metalloid", 2, "13 (IIIA)", 13, 2, "Rắn", "[He] 2s² 2p¹", "Á kim cứng có khả năng hấp thụ neutron mạnh. Dùng sản xuất thủy tinh chịu nhiệt borosilicate (Pyrex), sợi thủy tinh, nam châm Neodymium và thanh điều khiển lò phản ứng hạt nhân."],
-            [6, "C", "Cacbon", "Carbon", "12.011", "nonmetal", 2, "14 (IVA)", 14, 2, "Rắn", "[He] 2s² 2p²", "Nền tảng hóa học của mọi sự sống trên Trái Đất. Tồn tại ở nhiều dạng thù hình như kim cương, than chì (graphite), graphene và ống nano cacbon với ứng dụng vô tận."],
-            [7, "N", "Nitơ", "Nitrogen", "14.007", "nonmetal", 2, "15 (VA)", 15, 2, "Khí", "[He] 2s² 2p³", "Chiếm khoảng 78% bầu khí quyển Trái Đất. Là thành phần thiết yếu của axit amin, protein, DNA; được dùng sản xuất phân đạm (amoniac), bảo quản thực phẩm và làm lạnh sâu (nitơ lỏng)."],
-            [8, "O", "Oxi", "Oxygen", "15.999", "nonmetal", 2, "16 (VIA)", 16, 2, "Khí", "[He] 2s² 2p⁴", "Chiếm ~21% khí quyển và là nguyên tố phổ biến nhất trong vỏ Trái Đất. Duy trì sự hô hấp của sinh vật, quá trình đốt cháy, luyện thép và hỗ trợ y tế."],
-            [9, "F", "Flo", "Fluorine", "18.998", "halogen", 2, "17 (VIIA)", 17, 2, "Khí", "[He] 2s² 2p⁵", "Phi kim có độ âm điện lớn nhất và hoạt động hóa học mạnh nhất. Dùng sản xuất nhựa chống dính Teflon (PTFE), kem đánh răng ngừa sâu răng (fluoride) và làm giàu urani."],
-            [10, "Ne", "Neon", "Neon", "20.180", "noble-gas", 2, "18 (VIIIA)", 18, 2, "Khí", "[He] 2s² 2p⁶", "Khí hiếm phát ra ánh sáng đỏ cam rực rỡ khi phóng điện qua ống chân không. Được sử dụng rộng rãi trong đèn bảng hiệu quảng cáo neon, đèn báo điện áp cao và laser heli-neon."],
-            [11, "Na", "Natri", "Sodium", "22.990", "alkali-metal", 3, "1 (IA)", 1, 3, "Rắn", "[Ne] 3s¹", "Kim loại kiềm mềm, phản ứng mãnh liệt với nước. Muối ăn (NaCl) thiết yếu cho sự sống; natri còn dùng trong đèn hơi natri chiếu sáng đường phố và chất truyền nhiệt lò phản ứng."],
-            [12, "Mg", "Magie", "Magnesium", "24.305", "alkaline-earth", 3, "2 (IIA)", 2, 3, "Rắn", "[Ne] 3s²", "Kim loại kết cấu nhẹ thứ ba, cháy sáng chói với ngọn lửa trắng. Dùng chế tạo hợp kim nhôm-magie cho ô tô, máy bay, pháo sáng và là nguyên tố trung tâm của chất diệp lục."],
-            [13, "Al", "Nhôm", "Aluminium", "26.982", "post-transition", 3, "13 (IIIA)", 13, 3, "Rắn", "[Ne] 3s² 3p¹", "Kim loại phổ biến nhất trong vỏ Trái Đất. Nhẹ, bền, chống ăn mòn tốt nhờ lớp oxit bảo vệ; ứng dụng rộng rãi từ vỏ máy bay, dây dẫn điện đến bao bì và xây dựng."],
-            [14, "Si", "Silic", "Silicon", "28.085", "metalloid", 3, "14 (IVA)", 14, 3, "Rắn", "[Ne] 3s² 3p²", "Nguyên tố phổ biến thứ hai trong vỏ Trái Đất. Là vật liệu bán dẫn nền tảng của toàn bộ ngành công nghiệp điện tử (vi mạch, chip máy tính), pin mặt trời và thủy tinh."],
-            [15, "P", "Photpho", "Phosphorus", "30.974", "nonmetal", 3, "15 (VA)", 15, 3, "Rắn", "[Ne] 3s² 3p³", "Thiết yếu cho sự sống (cấu tạo nên DNA, RNA, ATP và xương răng). Được dùng chủ yếu để sản xuất phân bón lân, diêm an toàn, chất tẩy rửa và hợp kim đồng photpho."],
-            [16, "S", "Lưu huỳnh", "Sulfur", "32.06", "nonmetal", 3, "16 (VIA)", 16, 3, "Rắn", "[Ne] 3s² 3p⁴", "Phi kim màu vàng chanh đặc trưng. Nguyên liệu chính để sản xuất axit sunfuric (H₂SO₄), lưu hóa cao su làm lốp xe, thuốc súng, phân bón và dược phẩm."],
-            [17, "Cl", "Clo", "Chlorine", "35.45", "halogen", 3, "17 (VIIA)", 17, 3, "Khí", "[Ne] 3s² 3p⁵", "Khí màu vàng lục có mùi hắc, tính oxi hóa mạnh. Dùng khử trùng nước sinh hoạt và bể bơi, sản xuất nhựa PVC, chất tẩy trắng và nhiều hóa chất hữu cơ."],
-            [18, "Ar", "Argon", "Argon", "39.948", "noble-gas", 3, "18 (VIIIA)", 18, 3, "Khí", "[Ne] 3s² 3p⁶", "Khí hiếm phổ biến nhất trong khí quyển Trái Đất (~0.93%). Dùng làm khí trơ bảo vệ trong hàn kim loại, bơm đầy bóng đèn sợi đốt và cửa sổ kính cách nhiệt."],
-            [19, "K", "Kali", "Potassium", "39.098", "alkali-metal", 4, "1 (IA)", 1, 4, "Rắn", "[Ar] 4s¹", "Kim loại kiềm mềm, phản ứng mạnh với nước sinh khí hiđro. Rất quan trọng đối với dẫn truyền thần kinh ở người và là một trong ba nguyên tố dinh dưỡng đa lượng (NPK) cho cây trồng."],
-            [20, "Ca", "Canxi", "Calcium", "40.078", "alkaline-earth", 4, "2 (IIA)", 2, 4, "Rắn", "[Ar] 4s²", "Kim loại phổ biến thứ năm trong vỏ Trái Đất. Thành phần cấu tạo chính của xương, răng, vỏ sò; hợp chất của canxi (đá vôi, xi măng, thạch cao) là vật liệu xây dựng không thể thiếu."],
-            [21, "Sc", "Scandi", "Scandium", "44.956", "transition-metal", 4, "3 (IIIB)", 3, 4, "Rắn", "[Ar] 3d¹ 4s²", "Kim loại chuyển tiếp nhẹ màu trắng bạc. Khi pha một lượng nhỏ vào nhôm sẽ tạo hợp kim siêu bền chịu nhiệt dùng cho khung máy bay chiến đấu và dụng cụ thể thao cao cấp."],
-            [22, "Ti", "Titan", "Titanium", "47.867", "transition-metal", 4, "4 (IVB)", 4, 4, "Rắn", "[Ar] 3d² 4s²", "Kim loại nổi tiếng với tỷ lệ độ bền trên khối lượng cao nhất, chống ăn mòn tuyệt vời và tương thích sinh học. Dùng làm động cơ phản lực, tàu vũ trụ, khớp nhân tạo và cấy ghép nha khoa."],
-            [23, "V", "Vanadi", "Vanadium", "50.942", "transition-metal", 4, "5 (VB)", 5, 4, "Rắn", "[Ar] 3d³ 4s²", "Kim loại cứng màu xám bạc. Chủ yếu dùng làm phụ gia tạo thép hợp kim vanadi siêu bền cho trục khuỷu, bánh răng và dùng trong pin lưu trữ năng lượng dòng chảy vanadi."],
-            [24, "Cr", "Crom", "Chromium", "51.996", "transition-metal", 4, "6 (VIB)", 6, 4, "Rắn", "[Ar] 3d⁵ 4s¹", "Kim loại cứng nhất trong các kim loại nguyên chất, có độ bóng cao. Là thành phần bắt buộc của thép không gỉ (Inox) và dùng để mạ crom bảo vệ, trang trí bề mặt kim loại."],
-            [25, "Mn", "Mangan", "Manganese", "54.938", "transition-metal", 4, "7 (VIIB)", 7, 4, "Rắn", "[Ar] 3d⁵ 4s²", "Rất cần thiết trong luyện kim để khử lưu huỳnh, khử oxi và tăng độ cứng cho thép (thép đường ray, két sắt). Ngoài ra còn dùng trong pin kiềm khô và pin xe điện."],
-            [26, "Fe", "Sắt", "Iron", "55.845", "transition-metal", 4, "8 (VIIIB)", 8, 4, "Rắn", "[Ar] 3d⁶ 4s²", "Kim loại quan trọng nhất của nền văn minh nhân loại, chiếm ~95% tổng sản lượng kim loại toàn cầu để sản xuất gang và thép. Trong sinh học, sắt nằm ở nhân hemoglobin vận chuyển oxi trong máu."],
-            [27, "Co", "Coban", "Cobalt", "58.933", "transition-metal", 4, "9 (VIIIB)", 9, 4, "Rắn", "[Ar] 3d⁷ 4s²", "Kim loại từ tính màu xám xanh. Dùng chế tạo siêu hợp kim chịu nhiệt trong tuabin phản lực, điện cực dương pin Lithium-ion, nam châm vĩnh cửu và sắc tố xanh coban cho gốm sứ."],
-            [28, "Ni", "Niken", "Nickel", "58.693", "transition-metal", 4, "10 (VIIIB)", 10, 4, "Rắn", "[Ar] 3d⁸ 4s²", "Kim loại màu trắng bạc chống oxi hóa tốt. Dùng sản xuất thép không gỉ, tiền xu, hợp kim chịu nhiệt, mạ chống gỉ và là thành phần quan trọng trong pin sạc thế hệ mới."],
-            [29, "Cu", "Đồng", "Copper", "63.546", "transition-metal", 4, "11 (IB)", 11, 4, "Rắn", "[Ar] 3d¹⁰ 4s¹", "Kim loại màu đỏ cam đặc trưng với độ dẫn điện và dẫn nhiệt đứng thứ hai (chỉ sau bạc). Được sử dụng rộng rãi làm dây cáp điện, động cơ điện, ống dẫn nước và hợp kim đồng thau/đồng thiếc."],
-            [30, "Zn", "Kẽm", "Zinc", "65.38", "transition-metal", 4, "12 (IIB)", 12, 4, "Rắn", "[Ar] 3d¹⁰ 4s²", "Dùng chủ yếu để mạ kẽm nhúng nóng chống gỉ sét cho thép, chế tạo đồng thau (hợp kim Cu-Zn), vỏ pin kẽm-cacbon và là vi chất thiết yếu cho hệ miễn dịch của con người."],
-            [31, "Ga", "Gali", "Gallium", "69.723", "post-transition", 4, "13 (IIIA)", 13, 4, "Rắn", "[Ar] 3d¹⁰ 4s² 4p¹", "Kim loại mềm màu bạc có điểm nóng chảy rất thấp (29.76°C), có thể tan chảy ngay trên lòng bàn tay. Hợp chất Gali arsenua (GaAs) và Gali nitrua (GaN) dùng trong đèn LED, chip tần số cao và bộ sạc nhanh."],
-            [32, "Ge", "Gemani", "Germanium", "72.630", "metalloid", 4, "14 (IVA)", 14, 4, "Rắn", "[Ar] 3d¹⁰ 4s² 4p²", "Á kim bán dẫn màu trắng xám. Từng dùng làm transistor đầu tiên; ngày nay dùng chủ yếu trong cáp quang viễn thông, ống kính hồng ngoại nhìn đêm và pin mặt trời hiệu suất cao."],
-            [33, "As", "Asen (Thạch tín)", "Arsenic", "74.922", "metalloid", 4, "15 (VA)", 15, 4, "Rắn", "[Ar] 3d¹⁰ 4s² 4p³", "Á kim nổi tiếng với độc tính cao. Tuy nhiên, ở dạng tinh khiết cao, asen là chất pha tạp bán dẫn quan trọng (GaAs) cho vi mạch tốc độ cao và điốt laser."],
-            [34, "Se", "Selen", "Selenium", "78.971", "nonmetal", 4, "16 (VIA)", 16, 4, "Rắn", "[Ar] 3d¹⁰ 4s² 4p⁴", "Phi kim có tính quang dẫn (độ dẫn điện tăng khi có ánh sáng chiếu vào). Dùng trong máy photocopy, tế bào quang điện, khử màu thủy tinh và là vi khoáng chất chống oxi hóa."],
-            [35, "Br", "Brom", "Bromine", "79.904", "halogen", 4, "17 (VIIA)", 17, 4, "Lỏng", "[Ar] 3d¹⁰ 4s² 4p⁵", "Là phi kim duy nhất tồn tại ở thể lỏng ở nhiệt độ phòng (chất lỏng màu nâu đỏ bốc khói, mùi xốc). Dùng sản xuất chất chống cháy, thuốc trừ sâu, dược phẩm và hóa chất nhiếp ảnh."],
-            [36, "Kr", "Krypton", "Krypton", "83.798", "noble-gas", 4, "18 (VIIIA)", 18, 4, "Khí", "[Ar] 3d¹⁰ 4s² 4p⁶", "Khí hiếm không màu, phát ánh sáng trắng rực rỡ trong ống phóng điện. Dùng trong đèn flash nhiếp ảnh tốc độ cao, đèn chiếu sáng sân bay và laser excimer phẫu thuật mắt."],
-            [37, "Rb", "Rubidi", "Rubidium", "85.468", "alkali-metal", 5, "1 (IA)", 1, 5, "Rắn", "[Kr] 5s¹", "Kim loại kiềm rất mềm, tự bốc cháy trong không khí và phản ứng nổ với nước. Dùng trong đồng hồ nguyên tử độ chính xác cao, tế bào quang điện và nghiên cứu ngưng tụ Bose-Einstein."],
-            [38, "Sr", "Stronti", "Strontium", "87.62", "alkaline-earth", 5, "2 (IIA)", 2, 5, "Rắn", "[Kr] 5s²", "Kim loại kiềm thổ màu vàng bạc. Muối stronti tạo ra ngọn lửa màu đỏ thẫm rực rỡ nên được dùng làm pháo hoa, pháo hiệu cứu nạn và kem đánh răng cho răng nhạy cảm."],
-            [39, "Y", "Ytri", "Yttrium", "88.906", "transition-metal", 5, "3 (IIIB)", 3, 5, "Rắn", "[Kr] 4d¹ 5s²", "Kim loại chuyển tiếp thường xếp cùng nhóm đất hiếm. Dùng làm chất phát quang đỏ trên màn hình TV, laser YAG cắt kim loại/y tế và chất siêu dẫn nhiệt độ cao (YBCO)."],
-            [40, "Zr", "Zirconi", "Zirconium", "91.224", "transition-metal", 5, "4 (IVB)", 4, 5, "Rắn", "[Kr] 4d² 5s²", "Kim loại chống ăn mòn cực tốt và hầu như không hấp thụ neutron nhiệt, nên là vật liệu lý tưởng làm vỏ bọc thanh nhiên liệu hạt nhân. Oxit của nó (Zirconia) làm răng sứ và đá quý nhân tạo."],
-            [41, "Nb", "Niobi", "Niobium", "92.906", "transition-metal", 5, "5 (VB)", 5, 5, "Rắn", "[Kr] 4d⁴ 5s¹", "Kim loại mềm màu xám. Hợp kim niobi-titan là vật liệu siêu dẫn tiêu chuẩn dùng để chế tạo nam châm trong máy chụp MRI và máy gia tốc hạt LHC."],
-            [42, "Mo", "Molipden", "Molybdenum", "95.95", "transition-metal", 5, "6 (VIB)", 6, 5, "Rắn", "[Kr] 4d⁵ 5s¹", "Kim loại có điểm nóng chảy rất cao (2,623°C). Dùng làm phụ gia tăng cường độ cứng và chịu nhiệt cho thép kết cấu, mũi khoan, chất bôi trơn MoS₂ và enzyme sinh học."],
-            [43, "Tc", "Tecneti", "Technetium", "98", "transition-metal", 5, "7 (VIIB)", 7, 5, "Rắn", "[Kr] 4d⁵ 5s²", "Là nguyên tố nhẹ nhất không có đồng vị bền (tất cả đều phóng xạ) và là nguyên tố nhân tạo đầu tiên được điều chế. Đồng vị Tc-99m cực kỳ quan trọng trong chẩn đoán hình ảnh y học hạt nhân."],
-            [44, "Ru", "Ruteni", "Ruthenium", "101.07", "transition-metal", 5, "8 (VIIIB)", 8, 5, "Rắn", "[Kr] 4d⁷ 5s¹", "Kim loại hiếm thuộc nhóm bạch kim. Dùng làm lớp phủ tiếp điểm điện chống mài mòn, điện trở chip, chất xúc tác hóa học hiệu suất cao và tăng mật độ lưu trữ ổ cứng."],
-            [45, "Rh", "Rodi", "Rhodium", "102.91", "transition-metal", 5, "9 (VIIIB)", 9, 5, "Rắn", "[Kr] 4d⁸ 5s¹", "Một trong những kim loại quý hiếm và đắt giá nhất thế giới, phản xạ ánh sáng cực tốt. Ứng dụng chính là bộ chuyển đổi xúc tác khử khí thải độc hại trên ô tô và mạ trang sức vàng trắng."],
-            [46, "Pd", "Paladi", "Palladium", "106.42", "transition-metal", 5, "10 (VIIIB)", 10, 5, "Rắn", "[Kr] 4d¹⁰", "Kim loại quý thuộc nhóm bạch kim có khả năng hấp thụ khí hiđro gấp 900 lần thể tích của nó. Dùng rộng rãi trong bộ xúc tác khí thải ô tô, tinh chế hiđro, linh kiện điện tử và nha khoa."],
-            [47, "Ag", "Bạc", "Silver", "107.87", "transition-metal", 5, "11 (IB)", 11, 5, "Rắn", "[Kr] 4d¹⁰ 5s¹", "Kim loại có độ dẫn điện, dẫn nhiệt và độ phản xạ ánh sáng cao nhất trong tất cả các kim loại. Dùng làm trang sức, tiền xu, tiếp điểm điện tử cao cấp, pin mặt trời và chất kháng khuẩn."],
-            [48, "Cd", "Cadimi", "Cadmium", "112.41", "transition-metal", 5, "12 (IIB)", 12, 5, "Rắn", "[Kr] 4d¹⁰ 5s²", "Kim loại mềm màu trắng xanh có độc tính cao. Từng dùng nhiều trong pin sạc Ni-Cd và sơn màu vàng/đỏ; nay hạn chế dùng, chủ yếu trong pin mặt trời màng mỏng CdTe và thanh kiểm soát lò phản ứng."],
-            [49, "In", "Indi", "Indium", "114.82", "post-transition", 5, "13 (IIIA)", 13, 5, "Rắn", "[Kr] 4d¹⁰ 5s² 5p¹", "Kim loại rất mềm, có thể cắt bằng dao. Hợp chất Indium Tin Oxide (ITO) vừa dẫn điện vừa trong suốt nên là thành phần không thể thiếu trên mọi màn hình cảm ứng điện thoại và TV LCD."],
-            [50, "Sn", "Thiếc", "Tin", "118.71", "post-transition", 5, "14 (IVA)", 14, 5, "Rắn", "[Kr] 4d¹⁰ 5s² 5p²", "Kim loại màu trắng bạc dễ dát mỏng, chống ăn mòn. Dùng để tráng hộp đựng thực phẩm (sắt tây), làm hợp kim hàn mạch điện tử (thiếc hàn không chì) và hợp kim đồng thiếc."],
-            [51, "Sb", "Antimon", "Antimony", "121.76", "metalloid", 5, "15 (VA)", 15, 5, "Rắn", "[Kr] 4d¹⁰ 5s² 5p³", "Á kim giòn màu xám bạc. Hợp chất antimon trioxit được dùng rộng rãi làm chất chống cháy trong nhựa, vải bọc nội thất; ngoài ra còn dùng làm cứng chì trong ắc quy."],
-            [52, "Te", "Telu", "Tellurium", "127.60", "metalloid", 5, "16 (VIA)", 16, 5, "Rắn", "[Kr] 4d¹⁰ 5s² 5p⁴", "Á kim hiếm có ánh kim bạc. Dùng trong pin mặt trời màng mỏng Cadimi Telurua (CdTe), thiết bị nhiệt điện làm lạnh và pha vào thép/đồng để dễ gia công cơ khí."],
-            [53, "I", "Iot", "Iodine", "126.90", "halogen", 5, "17 (VIIA)", 17, 5, "Rắn", "[Kr] 4d¹⁰ 5s² 5p⁵", "Halogen rắn màu tím đen, dễ thăng hoa thành hơi màu tím. Thiết yếu cho tuyến giáp sản xuất hormone (bổ sung vào muối iot), dùng làm thuốc sát trùng vết thương (cồn iot) và chất cản quang y tế."],
-            [54, "Xe", "Xenon", "Xenon", "131.29", "noble-gas", 5, "18 (VIIIA)", 18, 5, "Khí", "[Kr] 4d¹⁰ 5s² 5p⁶", "Khí hiếm nặng, phát ánh sáng xanh lam rực rỡ. Dùng làm đèn pha ô tô Xenon cường độ cao, đèn chiếu rạp phim IMAX, thuốc gây mê y tế và nhiên liệu đẩy ion cho tàu vũ trụ."],
-            [55, "Cs", "Xesi", "Caesium", "132.91", "alkali-metal", 6, "1 (IA)", 1, 6, "Rắn", "[Xe] 6s¹", "Kim loại kiềm mềm màu vàng nhạt, nóng chảy ở 28.5°C và hoạt động hóa học mạnh nhất trong các kim loại bền. Tần số dao động của nguyên tử Xesi-133 được dùng định nghĩa chuẩn đơn vị giây (s) quốc tế."],
-            [56, "Ba", "Bari", "Barium", "137.33", "alkaline-earth", 6, "2 (IIA)", 2, 6, "Rắn", "[Xe] 6s²", "Kim loại kiềm thổ mềm màu bạc. Hợp chất Bari sunfat (BaSO₄) không tan và cản tia X nên dùng làm thuốc cản quang chụp X-quang đường tiêu hóa; muối bari tạo màu xanh lục cho pháo hoa."],
-            // Họ Lanthanide (57 - 71)
-            [57, "La", "Lantan", "Lanthanum", "138.91", "lanthanide", 6, "Họ Lanthanide", 3, 9, "Rắn", "[Xe] 5d¹ 6s²", "Nguyên tố mở đầu họ Lanthanide (đất hiếm). Dùng chế tạo thủy tinh chiết suất cao cho ống kính máy ảnh chuyên nghiệp, điện cực pin NiMH trên xe hybrid và xúc tác lọc dầu."],
-            [58, "Ce", "Xeri", "Cerium", "140.12", "lanthanide", 6, "Họ Lanthanide", 4, 9, "Rắn", "[Xe] 4f¹ 5d¹ 6s²", "Nguyên tố đất hiếm phổ biến nhất. Dùng làm đá lửa bật lửa (hợp kim ferrocerium), bột đánh bóng kính quang học độ mịn cao và chất xúc tác trong bộ lọc khí thải ô tô."],
-            [59, "Pr", "Prazeodim", "Praseodymium", "140.91", "lanthanide", 6, "Họ Lanthanide", 5, 9, "Rắn", "[Xe] 4f³ 6s²", "Kim loại đất hiếm màu bạc mềm. Dùng tạo hợp kim cường độ cao cho động cơ máy bay, nam châm vĩnh cửu mạnh và chế tạo kính bảo hộ thợ thổi thủy tinh nhờ lọc tia hồng ngoại/vàng."],
-            [60, "Nd", "Neodim", "Neodymium", "144.24", "lanthanide", 6, "Họ Lanthanide", 6, 9, "Rắn", "[Xe] 4f⁴ 6s²", "Nổi tiếng toàn cầu với hợp kim Nd₂Fe₁₄B tạo ra nam châm vĩnh cửu mạnh nhất hiện nay. Không thể thiếu trong động cơ xe điện, tuabin gió, loa tai nghe và ổ cứng máy tính."],
-            [61, "Pm", "Prometi", "Promethium", "145", "lanthanide", 6, "Họ Lanthanide", 7, 9, "Rắn", "[Xe] 4f⁵ 6s²", "Là nguyên tố duy nhất trong họ Lanthanide hoàn toàn phóng xạ và cực kỳ hiếm trong tự nhiên. Dùng chế tạo pin hạt nhân siêu nhỏ cho tàu thăm dò vũ trụ và sơn phát quang."],
-            [62, "Sm", "Samari", "Samarium", "150.36", "lanthanide", 6, "Họ Lanthanide", 8, 9, "Rắn", "[Xe] 4f⁶ 6s²", "Dùng chế tạo nam châm Samari-Coban (SmCo) chịu được nhiệt độ rất cao mà không mất từ tính (dùng trong tên lửa, hàng không) và đồng vị Sm-153 điều trị giảm đau ung thư xương."],
-            [63, "Eu", "Europi", "Europium", "151.96", "lanthanide", 6, "Họ Lanthanide", 9, 9, "Rắn", "[Xe] 4f⁷ 6s²", "Kim loại đất hiếm hoạt động hóa học mạnh nhất. Là chất phát quang màu đỏ và xanh lam không thể thiếu trong màn hình TV, đèn huỳnh quang tiết kiệm điện và mực chống làm giả tiền Euro."],
-            [64, "Gd", "Gadolini", "Gadolinium", "157.25", "lanthanide", 6, "Họ Lanthanide", 10, 9, "Rắn", "[Xe] 4f⁷ 5d¹ 6s²", "Có tính thuận từ rất mạnh và khả năng bắt neutron nhiệt cao nhất trong các nguyên tố bền. Được tiêm làm thuốc tương phản từ (chất cản từ) giúp tăng độ nét hình ảnh chụp MRI."],
-            [65, "Tb", "Terbi", "Terbium", "158.93", "lanthanide", 6, "Họ Lanthanide", 11, 9, "Rắn", "[Xe] 4f⁹ 6s²", "Kim loại đất hiếm mềm màu bạc. Tạo ra ánh sáng phát quang màu xanh lục rực rỡ trong màn hình thiết bị điện tử và dùng trong hợp kim từ giảo Terfenol-D cho cảm biến sóng âm sonar."],
-            [66, "Dy", "Disprozi", "Dysprosium", "162.50", "lanthanide", 6, "Họ Lanthanide", 12, 9, "Rắn", "[Xe] 4f¹⁰ 6s²", "Được pha thêm vào nam châm Neodymium để giúp nam châm giữ được từ tính ở nhiệt độ vận hành cao bên trong động cơ xe điện và máy phát điện tuabin gió."],
-            [67, "Ho", "Honmi", "Holmium", "164.93", "lanthanide", 6, "Họ Lanthanide", 13, 9, "Rắn", "[Xe] 4f¹¹ 6s²", "Sở hữu mômen từ tự nhiên lớn nhất trong tất cả các nguyên tố hóa học. Dùng để tập trung từ trường cực mạnh và làm laser y tế tán sỏi thận, phẫu thuật tuyến tiền liệt."],
-            [68, "Er", "Erbi", "Erbium", "167.26", "lanthanide", 6, "Họ Lanthanide", 14, 9, "Rắn", "[Xe] 4f¹² 6s²", "Ion Er³⁺ khuếch đại tín hiệu ánh sáng hồng ngoại cực kỳ hiệu quả, là trái tim của bộ khuếch đại sợi quang (EDFA) giúp truyền tải internet tốc độ cao xuyên đại dương."],
-            [69, "Tm", "Tuli", "Thulium", "168.93", "lanthanide", 6, "Họ Lanthanide", 15, 9, "Rắn", "[Xe] 4f¹³ 6s²", "Nguyên tố đất hiếm ít phổ biến thứ hai. Khi chiếu xạ trong lò phản ứng hạt nhân, nó phát ra tia X mềm nên được dùng làm nguồn phát tia X di động gọn nhẹ trong y tế và công nghiệp."],
-            [70, "Yb", "Yterbi", "Ytterbium", "173.05", "lanthanide", 6, "Họ Lanthanide", 16, 9, "Rắn", "[Xe] 4f¹⁴ 6s²", "Dùng làm chất pha tạp trong laser sợi quang công suất lớn dùng cắt hàn công nghiệp, đồng hồ nguyên tử mạng quang học thế hệ mới và cải thiện độ bền thép không gỉ."],
-            [71, "Lu", "Luteti", "Lutetium", "174.97", "lanthanide", 6, "Họ Lanthanide", 17, 9, "Rắn", "[Xe] 4f¹⁴ 5d¹ 6s²", "Nguyên tố cuối cùng, nặng nhất và cứng nhất trong họ Lanthanide. Dùng làm chất xúc tác lọc hóa dầu, tinh thể nhấp nháy trong máy quét y tế PET và đồng vị Lu-177 điều trị ung thư."],
-            // Tiếp tục Chu kỳ 6
-            [72, "Hf", "Hafni", "Hafnium", "178.49", "transition-metal", 6, "4 (IVB)", 4, 6, "Rắn", "[Xe] 4f¹⁴ 5d² 6s²", "Trái ngược với Zirconi, Hafni hấp thụ neutron cực mạnh nên dùng làm thanh điều khiển trong lò phản ứng hạt nhân tàu ngầm và làm lớp cách điện cổng trong vi xử lý bán dẫn siêu nhỏ."],
-            [73, "Ta", "Tantan", "Tantalum", "180.95", "transition-metal", 6, "5 (VB)", 5, 6, "Rắn", "[Xe] 4f¹⁴ 5d³ 6s²", "Kim loại màu xám xanh chống ăn mòn axit gần như tuyệt đối và tương thích hoàn hảo với cơ thể người. Dùng làm tụ điện tantan siêu nhỏ trong smartphone và dụng cụ phẫu thuật cấy ghép."],
-            [74, "W", "Vonfram", "Tungsten", "183.84", "transition-metal", 6, "6 (VIB)", 6, 6, "Rắn", "[Xe] 4f¹⁴ 5d⁴ 6s²", "Có điểm nóng chảy cao nhất trong tất cả các kim loại nguyên chất (3,422°C). Dùng làm dây tóc bóng đèn, điện cực hàn TIG, hợp kim siêu cứng Vonfram cacbua (mũi khoan, dao cắt) và xuyên giáp."],
-            [75, "Re", "Reni", "Rhenium", "186.21", "transition-metal", 6, "7 (VIIB)", 7, 6, "Rắn", "[Xe] 4f¹⁴ 5d⁵ 6s²", "Một trong những nguyên tố hiếm nhất trong vỏ Trái Đất với điểm nóng chảy đứng thứ 3 (3,186°C). Dùng chế tạo siêu hợp kim cho cánh tuabin động cơ phản lực và chất xúc tác sản xuất xăng không chì."],
-            [76, "Os", "Osimi", "Osmium", "190.23", "transition-metal", 6, "8 (VIIIB)", 8, 6, "Rắn", "[Xe] 4f¹⁴ 5d⁶ 6s²", "Là nguyên tố tự nhiên có khối lượng riêng lớn nhất (nặng nhất: 22.59 g/cm³, gấp đôi chì). Hợp kim của osimi siêu cứng, dùng làm ngòi bút máy cao cấp, kim máy quay đĩa và tiếp điểm điện."],
-            [77, "Ir", "Iridi", "Iridium", "192.22", "transition-metal", 6, "9 (VIIIB)", 9, 6, "Rắn", "[Xe] 4f¹⁴ 5d⁷ 6s²", "Kim loại chống ăn mòn tốt nhất được biết đến (không bị hòa tan kể cả trong nước cường toan). Dùng làm bugi đánh lửa tuổi thọ cao, nồi nấu tinh thể ở nhiệt độ cực cao và dấu vết tầng địa chất khủng long."],
-            [78, "Pt", "Bạch kim (Platin)", "Platinum", "195.08", "transition-metal", 6, "10 (VIIIB)", 10, 6, "Rắn", "[Xe] 4f¹⁴ 5d⁹ 6s¹", "Kim loại quý hiếm, nặng, dẻo và trơ về mặt hóa học. Được dùng làm trang sức cao cấp, bộ xúc tác xử lý khí thải ô tô, điện cực pin nhiên liệu hiđro và thuốc hóa trị ung thư (Cisplatin)."],
-            [79, "Au", "Vàng", "Gold", "196.97", "transition-metal", 6, "11 (IB)", 11, 6, "Rắn", "[Xe] 4f¹⁴ 5d¹⁰ 6s¹", "Kim loại quý có màu vàng óng đặc trưng, không bao giờ bị xỉn màu hay gỉ sét, dát mỏng được tới mức bán trong suốt. Ngoài làm trang sức và dự trữ tài chính, vàng dùng làm chân kết nối vi mạch và phủ kính tàu vũ trụ."],
-            [80, "Hg", "Thủy ngân", "Mercury", "200.59", "transition-metal", 6, "12 (IIB)", 12, 6, "Lỏng", "[Xe] 4f¹⁴ 5d¹⁰ 6s²", "Là kim loại duy nhất tồn tại ở thể lỏng ở nhiệt độ phòng. Từng dùng rộng rãi trong nhiệt kế, huyết áp kế và đèn huỳnh quang; hiện đang được thay thế dần do độc tính thần kinh cao."],
-            [81, "Tl", "Tali", "Thallium", "204.38", "post-transition", 6, "13 (IIIA)", 13, 6, "Rắn", "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹", "Kim loại mềm màu xám trông giống chì nhưng cực kỳ độc hại. Hợp chất của tali dùng trong cảm biến hồng ngoại, thủy tinh chiết suất cao và đồng vị Tl-201 dùng chẩn đoán bệnh tim mạch."],
-            [82, "Pb", "Chì", "Lead", "207.2", "post-transition", 6, "14 (IVA)", 14, 6, "Rắn", "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²", "Kim loại nặng, mềm, dễ uốn và hấp thụ bức xạ ion hóa rất tốt. Dùng chủ yếu trong ắc quy chì-axit cho ô tô, tấm chắn tia X trong bệnh viện và phòng thí nghiệm hạt nhân."],
-            [83, "Bi", "Bitmut", "Bismuth", "208.98", "post-transition", 6, "15 (VA)", 15, 6, "Rắn", "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³", "Kim loại nặng nhưng hầu như không độc hại, nổi tiếng với tinh thể bậc thang óng ánh bảy sắc cầu vồng. Dùng thay thế chì trong hợp kim hàn, đạn săn và làm thuốc chữa đau dạ dày (Pepto-Bismol)."],
-            [84, "Po", "Poloni", "Polonium", "209", "metalloid", 6, "16 (VIA)", 16, 6, "Rắn", "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴", "Nguyên tố phóng xạ mạnh được Marie và Pierre Curie phát hiện năm 1898 và đặt tên theo quê hương Ba Lan. Dùng làm nguồn nhiệt cho vệ tinh vũ trụ và chổi khử tĩnh điện công nghiệp."],
-            [85, "At", "Astatin", "Astatine", "210", "halogen", 6, "17 (VIIA)", 17, 6, "Rắn", "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵", "Nguyên tố tự nhiên hiếm nhất trên Trái Đất (ước tính toàn bộ vỏ Trái Đất chỉ chứa chưa đầy 1 gam tại một thời điểm). Đồng vị At-211 đang được nghiên cứu đầy hứa hẹn trong xạ trị ung thư nhắm trúng đích."],
-            [86, "Rn", "Radon", "Radon", "222", "noble-gas", 6, "18 (VIIIA)", 18, 6, "Khí", "[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶", "Khí hiếm phóng xạ không màu, không mùi, sinh ra tự nhiên từ sự phân rã của urani trong đất đá. Có thể tích tụ trong tầng hầm nhà ở và là nguyên nhân gây ung thư phổi đứng thứ hai sau thuốc lá."],
-            // Chu kỳ 7
-            [87, "Fr", "Franxi", "Francium", "223", "alkali-metal", 7, "1 (IA)", 1, 7, "Rắn", "[Rn] 7s¹", "Kim loại kiềm phóng xạ cực kỳ không bền (chu kỳ bán rã dài nhất chỉ 22 phút). Chỉ tồn tại ở lượng vết cực nhỏ trong quặng urani và được dùng thuần túy cho nghiên cứu vật lý nguyên tử."],
-            [88, "Ra", "Radi", "Radium", "226", "alkaline-earth", 7, "2 (IIA)", 2, 7, "Rắn", "[Rn] 7s²", "Kim loại kiềm thổ phóng xạ phát ánh sáng xanh mờ trong bóng tối, do vợ chồng Curie tìm ra. Xưa từng dùng làm sơn dạ quang mặt đồng hồ; nay đồng vị Ra-223 dùng điều trị ung thư di căn xương."],
-            // Họ Actinide (89 - 103)
-            [89, "Ac", "Actini", "Actinium", "227", "actinide", 7, "Họ Actinide", 3, 10, "Rắn", "[Rn] 6d¹ 7s²", "Nguyên tố mở đầu họ Actinide, phóng xạ mạnh gấp 150 lần Radi nên phát ánh sáng xanh lam nhạt. Đồng vị Ac-225 là nguồn phát hạt alpha đầy tiềm năng trong điều trị ung thư."],
-            [90, "Th", "Thori", "Thorium", "232.04", "actinide", 7, "Họ Actinide", 4, 10, "Rắn", "[Rn] 6d² 7s²", "Kim loại phóng xạ yếu nhưng phổ biến gấp 3-4 lần Urani trong vỏ Trái Đất. Là nhiên liệu hạt nhân thay thế an toàn và sạch hơn (lò phản ứng muối nóng chảy Thori) và dùng trong hợp kim magie chịu nhiệt."],
-            [91, "Pa", "Protactini", "Protactinium", "231.04", "actinide", 7, "Họ Actinide", 5, 10, "Rắn", "[Rn] 5f² 6d¹ 7s²", "Kim loại actinide màu xám bạc sáng bóng, phóng xạ mạnh và cực kỳ hiếm gặp trong tự nhiên. Hiện nay chủ yếu được chiết xuất từ chất thải hạt nhân để phục vụ nghiên cứu khoa học cơ bản."],
-            [92, "U", "Urani", "Uranium", "238.03", "actinide", 7, "Họ Actinide", 6, 10, "Rắn", "[Rn] 5f³ 6d¹ 7s²", "Nguyên tố nặng nhất tồn tại với lượng đáng kể trong tự nhiên. Đồng vị U-235 có khả năng phân hạch dây chuyền, là nguồn nhiên liệu chính cho các nhà máy điện hạt nhân trên toàn thế giới."],
-            [93, "Np", "Neptuni", "Neptunium", "237", "actinide", 7, "Họ Actinide", 7, 10, "Rắn", "[Rn] 5f⁴ 6d¹ 7s²", "Nguyên tố siêu urani đầu tiên được tổng hợp nhân tạo (năm 1940), đặt tên theo sao Hải Vương (Neptune). Dùng làm tiền chất sản xuất Plutoni-238 cho tàu vũ trụ và thiết bị phát hiện neutron."],
-            [94, "Pu", "Plutoni", "Plutonium", "244", "actinide", 7, "Họ Actinide", 8, 10, "Rắn", "[Rn] 5f⁶ 7s²", "Nguyên tố phóng xạ nặng màu xám bạc. Đồng vị Pu-239 dùng trong lò phản ứng hạt nhân; trong khi Pu-238 sinh nhiệt ổn định nên dùng làm pin hạt nhân (RTG) cho tàu thăm dò Voyager, Curiosity và Perseverance trên sao Hỏa."],
-            [95, "Am", "Americi", "Americium", "243", "actinide", 7, "Họ Actinide", 9, 10, "Rắn", "[Rn] 5f⁷ 7s²", "Nguyên tố tổng hợp quen thuộc nhất trong đời sống hằng ngày: một lượng siêu nhỏ Americi-241 được đặt bên trong các đầu báo khói gia đình để ion hóa không khí và phát hiện khói cháy."],
-            [96, "Cm", "Curi", "Curium", "247", "actinide", 7, "Họ Actinide", 10, 10, "Rắn", "[Rn] 5f⁷ 6d¹ 7s²", "Đặt theo tên Marie và Pierre Curie. Phóng xạ mạnh đến mức tự phát sáng đỏ tía trong bóng tối. Dùng làm nguồn phát tia alpha trong máy quang phổ phân tích thành phần đất đá trên các robot thám hiểm sao Hỏa."],
-            [97, "Bk", "Berkeli", "Berkelium", "247", "actinide", 7, "Họ Actinide", 11, 10, "Rắn", "[Rn] 5f⁹ 7s²", "Được tổng hợp lần đầu tại Đại học California, Berkeley (Mỹ). Chỉ được sản xuất với lượng tính bằng miligam trong lò phản ứng hạt nhân, đóng vai trò bia bắn phá để tổng hợp các nguyên tố siêu nặng như Tennessine."],
-            [98, "Cf", "Californi", "Californium", "251", "actinide", 7, "Họ Actinide", 12, 10, "Rắn", "[Rn] 5f¹⁰ 7s²", "Đồng vị Cf-252 là nguồn phát neutron cực mạnh (1 microgam phát ra 170 triệu neutron mỗi phút). Dùng để khởi động lò phản ứng hạt nhân, quét phát hiện mìn, kiểm tra mối hàn máy bay và xạ trị ung thư."],
-            [99, "Es", "Einsteini", "Einsteinium", "252", "actinide", 7, "Họ Actinide", 13, 10, "Rắn", "[Rn] 5f¹¹ 7s²", "Được phát hiện trong tàn dư vụ thử bom nhiệt hạch đầu tiên năm 1952 và đặt theo tên nhà vật lý Albert Einstein. Dùng để nghiên cứu tính chất hóa học của các nguyên tố siêu nặng."],
-            [100, "Fm", "Fecmi", "Fermium", "257", "actinide", 7, "Họ Actinide", 14, 10, "Rắn", "[Rn] 5f¹² 7s²", "Đặt theo tên nhà vật lý Enrico Fermi. Đây là nguyên tố nặng nhất có thể được tạo ra bằng cách bắn phá neutron vào các nguyên tố nhẹ hơn; chưa từng được điều chế ở dạng kim loại nguyên chất nhìn thấy được."],
-            [101, "Md", "Mendelevi", "Mendelevium", "258", "actinide", 7, "Họ Actinide", 15, 10, "Rắn", "[Rn] 5f¹³ 7s²", "Đặt theo tên Dmitri Mendeleev — cha đẻ của Bảng tuần hoàn hóa học. Được tổng hợp bằng máy gia tốc hạt từ từng nguyên tử một và chỉ dùng trong nghiên cứu khoa học."],
-            [102, "No", "Nobeli", "Nobelium", "259", "actinide", 7, "Họ Actinide", 16, 10, "Rắn", "[Rn] 5f¹⁴ 7s²", "Đặt theo tên Alfred Nobel (nhà phát minh thuốc nổ và người sáng lập giải Nobel). Là nguyên tố tổng hợp có chu kỳ bán rã ngắn, chỉ tồn tại trong các phòng thí nghiệm hạt nhân."],
-            [103, "Lr", "Lorenxi", "Lawrencium", "266", "actinide", 7, "Họ Actinide", 17, 10, "Rắn", "[Rn] 5f¹⁴ 7s² 7p¹", "Nguyên tố cuối cùng của họ Actinide, đặt theo tên Ernest Lawrence (nhà phát minh máy gia tốc Cyclotron). Chỉ được tạo ra với số lượng vài nguyên tử trong các thí nghiệm vật lý hạt nhân."],
-            // Các nguyên tố siêu nặng Chu kỳ 7 (104 - 118)
-            [104, "Rf", "Rutherfordi", "Rutherfordium", "267", "transition-metal", 7, "4 (IVB)", 4, 7, "Nhân tạo", "[Rn] 5f¹⁴ 6d² 7s²", "Nguyên tố siêu nặng đầu tiên sau họ Actinide, đặt theo tên nhà vật lý Ernest Rutherford. Tất cả các đồng vị đều phóng xạ mạnh với chu kỳ bán rã từ vài mili-giây đến hơn 1 giờ."],
-            [105, "Db", "Dubni", "Dubnium", "268", "transition-metal", 7, "5 (VB)", 5, 7, "Nhân tạo", "[Rn] 5f¹⁴ 6d³ 7s²", "Đặt theo tên thị trấn Dubna (Nga), nơi đặt Viện Liên hiệp Nghiên cứu Hạt nhân (JINR) nổi tiếng. Chỉ dùng cho mục đích nghiên cứu hóa học nguyên tố siêu nặng."],
-            [106, "Sg", "Seaborgi", "Seaborgium", "269", "transition-metal", 7, "6 (VIB)", 6, 7, "Nhân tạo", "[Rn] 5f¹⁴ 6d⁴ 7s²", "Đặt theo tên nhà hóa học Glenn T. Seaborg — người đầu tiên được đặt tên cho một nguyên tố hóa học khi vẫn còn sống. Tính chất hóa học tương tự Vonfram và Molipden."],
-            [107, "Bh", "Bohri", "Bohrium", "270", "transition-metal", 7, "7 (VIIB)", 7, 7, "Nhân tạo", "[Rn] 5f¹⁴ 6d⁵ 7s²", "Đặt theo tên nhà vật lý Đan Mạch Niels Bohr (người đặt nền móng cho mô hình nguyên tử lượng tử). Đồng vị bền nhất Bh-270 có chu kỳ bán rã khoảng 61 giây."],
-            [108, "Hs", "Hassi", "Hassium", "269", "transition-metal", 7, "8 (VIIIB)", 8, 7, "Nhân tạo", "[Rn] 5f¹⁴ 6d⁶ 7s²", "Đặt theo tên bang Hessen (Đức), nơi tọa lạc trung tâm nghiên cứu ion nặng GSI tại Darmstadt. Về mặt lý thuyết, Hassi là kim loại có khối lượng riêng cực lớn (có thể tới 40.7 g/cm³)."],
-            [109, "Mt", "Meitneri", "Meitnerium", "278", "unknown", 7, "9 (VIIIB)", 9, 7, "Nhân tạo", "[Rn] 5f¹⁴ 6d⁷ 7s²", "Đặt theo tên nhà vật lý nữ Lise Meitner — người đồng phát hiện hiện tượng phân hạch hạt nhân. Nguyên tố nhân tạo cực kỳ không bền, chu kỳ bán rã chỉ vài giây."],
-            [110, "Ds", "Darmstadti", "Darmstadtium", "281", "unknown", 7, "10 (VIIIB)", 10, 7, "Nhân tạo", "[Rn] 5f¹⁴ 6d⁸ 7s²", "Được tổng hợp năm 1994 tại thành phố Darmstadt (Đức) bằng cách bắn phá hạt nhân chì bằng ion niken. Chỉ tồn tại trong tích tắc rồi phân rã alpha."],
-            [111, "Rg", "Roentgeni", "Roentgenium", "282", "unknown", 7, "11 (IB)", 11, 7, "Nhân tạo", "[Rn] 5f¹⁴ 6d⁹ 7s²", "Đặt theo tên Wilhelm Röntgen — nhà vật lý phát hiện ra tia X. Nằm cùng cột với Đồng, Bạc, Vàng nên được dự đoán có màu ánh kim đẹp mắt nếu tồn tại đủ lâu."],
-            [112, "Cn", "Copernixi", "Copernicium", "285", "unknown", 7, "12 (IIB)", 12, 7, "Nhân tạo", "[Rn] 5f¹⁴ 6d¹⁰ 7s²", "Đặt theo tên nhà thiên văn học Nicolaus Copernicus. Do hiệu ứng tương đối tính của lớp vỏ electron, Copernixi được dự đoán là kim loại dễ bay hơi ở nhiệt độ phòng giống như thủy ngân."],
-            [113, "Nh", "Nihoni", "Nihonium", "286", "unknown", 7, "13 (IIIA)", 13, 7, "Nhân tạo", "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹", "Là nguyên tố đầu tiên được phát hiện tại châu Á (viện RIKEN, Nhật Bản) và đặt tên theo 'Nihon' (tên tiếng Nhật của nước Nhật)."],
-            [114, "Fl", "Flerovi", "Flerovium", "289", "unknown", 7, "14 (IVA)", 14, 7, "Nhân tạo", "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²", "Đặt theo tên Phòng thí nghiệm Phản ứng Hạt nhân Flerov (Nga). Nằm gần 'đảo bền vững' lý thuyết của vật lý hạt nhân, thể hiện tính trơ hóa học gần giống khí hiếm."],
-            [115, "Mc", "Moscovi", "Moscovium", "290", "unknown", 7, "15 (VA)", 15, 7, "Nhân tạo", "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³", "Đặt theo tên vùng Moscow (Nga) nơi diễn ra các thí nghiệm tổng hợp thành công vào năm 2003. Chỉ tồn tại khoảng vài trăm mili-giây trước khi phân rã thành Nihoni."],
-            [116, "Lv", "Livermori", "Livermorium", "293", "unknown", 7, "16 (VIA)", 16, 7, "Nhân tạo", "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴", "Đặt theo tên Phòng thí nghiệm Quốc gia Lawrence Livermore (California, Mỹ) để vinh danh sự hợp tác Mỹ - Nga trong việc khám phá các nguyên tố siêu nặng."],
-            [117, "Ts", "Tennessine", "Tennessine", "294", "unknown", 7, "17 (VIIA)", 17, 7, "Nhân tạo", "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵", "Là nguyên tố được tổng hợp gần đây nhất (năm 2010), đặt theo tên bang Tennessee (Mỹ) nơi có Phòng thí nghiệm Quốc gia Oak Ridge cung cấp vật liệu bia Berkeli."],
-            [118, "Og", "Oganesson", "Oganesson", "294", "unknown", 7, "18 (VIIIA)", 18, 7, "Nhân tạo", "[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶", "Nguyên tố nặng nhất trong Bảng tuần hoàn hiện nay, đặt theo tên nhà vật lý hạt nhân Yuri Oganessian. Dù nằm ở cột khí hiếm, hiệu ứng tương đối tính khiến nó được dự đoán là chất rắn ở điều kiện thường."]
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type = 'sine', duration = 0.1, vol = 0.15, slideFreq = null) {
+                if (!this.enabled) return;
+                this.init();
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                    if (slideFreq) {
+                        osc.frequency.exponentialRampToValueAtTime(slideFreq, this.ctx.currentTime + duration);
+                    }
+                    gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + duration);
+                } catch (e) {}
+            }
+
+            eat() {
+                this.playTone(520, 'triangle', 0.08, 0.18, 880);
+            }
+            flap() {
+                this.playTone(280, 'sine', 0.12, 0.15, 520);
+            }
+            paddle() {
+                this.playTone(440, 'square', 0.06, 0.1, 600);
+            }
+            brick() {
+                this.playTone(620, 'triangle', 0.08, 0.14, 320);
+            }
+            powerup() {
+                this.playTone(400, 'sine', 0.1, 0.15, 600);
+                setTimeout(() => this.playTone(600, 'sine', 0.15, 0.15, 950), 90);
+            }
+            flip() {
+                this.playTone(480, 'sine', 0.05, 0.1, 680);
+            }
+            match() {
+                this.playTone(523.25, 'triangle', 0.1, 0.15);
+                setTimeout(() => this.playTone(659.25, 'triangle', 0.15, 0.15), 80);
+            }
+            gameover() {
+                this.playTone(320, 'sawtooth', 0.18, 0.18, 220);
+                setTimeout(() => this.playTone(210, 'sawtooth', 0.3, 0.18, 110), 170);
+            }
+            win() {
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((n, idx) => {
+                    setTimeout(() => this.playTone(n, 'triangle', 0.18, 0.16), idx * 100);
+                });
+            }
+        }
+
+        const sfx = new ArcadeAudio();
+
+        function toggleSound() {
+            sfx.enabled = !sfx.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sfx.enabled) {
+                icon.className = 'fa-solid fa-volume-high text-lg text-cyan-400';
+                sfx.flip();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-lg text-slate-500';
+            }
+        }
+
+        /* =========================================================================
+           2. STORAGE & GAME CATALOG DATA
+        ========================================================================= */
+        const STORAGE_KEY = 'neon_arcade_hub_data_v1';
+
+        const GAMES_CATALOG = [
+            {
+                id: 'snake',
+                title: 'Rắn Săn Mồi Neon',
+                category: 'arcade',
+                categoryLabel: 'Kinh điển',
+                color: 'from-emerald-400 to-cyan-500',
+                accent: '#00ff88',
+                icon: '🐍',
+                description: 'Điều khiển chú rắn phát sáng thu thập năng lượng neon, tăng tốc độ và né tránh va chạm vào thân mình.',
+                instructions: 'Di chuyển rắn ăn các viên ngọc năng lượng phát sáng. Mỗi viên ngọc giúp rắn dài thêm, tăng tốc độ và cộng 10 điểm. Đừng đâm vào tường hoặc chính cơ thể rắn!',
+                keybinds: [
+                    { key: 'Phím Mũi Tên / WASD', desc: 'Điều khiển hướng di chuyển' },
+                    { key: 'Vuốt màn hình / D-Pad', desc: 'Điều khiển trên điện thoại' },
+                    { key: 'Phím Space', desc: 'Tạm dừng / Tiếp tục' }
+                ]
+            },
+            {
+                id: 'breakout',
+                title: 'Hứng Bóng Phá Gạch',
+                category: 'action',
+                categoryLabel: 'Hành động',
+                color: 'from-cyan-400 to-blue-600',
+                accent: '#00f3ff',
+                icon: '🧱',
+                description: 'Phá hủy toàn bộ tường gạch neon rực rỡ. Hứng vật phẩm rơi ra để mở rộng thanh đỡ hoặc nhân đôi bóng!',
+                instructions: 'Di chuyển thanh đỡ phía dưới để hứng bóng và phá vỡ tất cả các viên gạch. Thu thập các viên năng lượng rơi xuống: [M] Mở rộng thanh đỡ, [x2] Nhân đôi số bóng.',
+                keybinds: [
+                    { key: 'Mũi tên Trái / Phải', desc: 'Di chuyển thanh đỡ' },
+                    { key: 'Chuột / Chạm kéo', desc: 'Điều khiển thanh đỡ trực tiếp' },
+                    { key: 'Space / Nhấn nút', desc: 'Phóng bóng / Tạm dừng' }
+                ]
+            },
+            {
+                id: 'flappy',
+                title: 'Flappy Cyber',
+                category: 'action',
+                categoryLabel: 'Hành động',
+                color: 'from-pink-500 to-purple-600',
+                accent: '#ff007f',
+                icon: '🚀',
+                description: 'Lái phi thuyền mini vượt qua các trụ laser giữa thành phố Cyberpunk ban đêm đầy ánh đèn neon.',
+                instructions: 'Nhấn phím hoặc chạm vào màn hình để đẩy phi thuyền bay lên, giữ nhịp điệu ổn định để luồn lách qua khe hở giữa các cột laser.',
+                keybinds: [
+                    { key: 'Space / Mũi tên Lên', desc: 'Kích hoạt động cơ bay lên' },
+                    { key: 'Click chuột / Chạm', desc: 'Bay lên trên mọi thiết bị' }
+                ]
+            },
+            {
+                id: 'memory',
+                title: 'Lật Thẻ Trí Nhớ',
+                category: 'puzzle',
+                categoryLabel: 'Trí tuệ',
+                color: 'from-amber-400 to-pink-500',
+                accent: '#ffe600',
+                icon: '🧠',
+                description: 'Thử thách trí nhớ siêu phàm với các thẻ bài biểu tượng Cyberpunk. Hoàn thành nhanh nhất để đạt điểm tối đa!',
+                instructions: 'Lật mở 2 thẻ mỗi lượt để tìm các cặp biểu tượng giống hệt nhau. Hoàn thành càng nhanh với ít lượt lật nhất sẽ nhận được điểm thưởng càng cao.',
+                keybinds: [
+                    { key: 'Click chuột / Chạm thẻ', desc: 'Lật mở thẻ bài' },
+                    { key: 'Chọn cấp độ', desc: 'Dễ (12 thẻ), Vừa (16 thẻ), Khó (20 thẻ)' }
+                ]
+            }
         ];
 
-        // Chuyển đổi dữ liệu thô thành mảng đối tượng có cấu trúc rõ ràng
-        const ELEMENTS = RAW_ELEMENTS.map(item => ({
-            z: item[0],
-            symbol: item[1],
-            nameVi: item[2],
-            nameEn: item[3],
-            mass: item[4],
-            category: item[5],
-            period: item[6],
-            group: item[7],
-            col: item[8],
-            row: item[9],
-            state: item[10],
-            config: item[11],
-            description: item[12]
-        }));
+        let userData = {
+            totalScore: 0,
+            highScores: { snake: 0, breakout: 0, flappy: 0, memory: 0 },
+            leaderboards: { snake: [], breakout: [], flappy: [], memory: [] }
+        };
 
-        // Biến trạng thái ứng dụng
-        let activeCategory = 'all';
-        let activeState = 'all';
-        let searchQuery = '';
-        let currentModalZ = null;
-
-        // Tham chiếu các phần tử DOM
-        const periodicGrid = document.getElementById('periodicGrid');
-        const categoryLegend = document.getElementById('categoryLegend');
-        const searchInput = document.getElementById('searchInput');
-        const clearSearchBtn = document.getElementById('clearSearch');
-        const stateFilter = document.getElementById('stateFilter');
-        const resetFiltersBtn = document.getElementById('resetFilters');
-        const filterStatusText = document.getElementById('filterStatusText');
-        const elementModal = document.getElementById('elementModal');
-
-        /**
-         * Hàm chuẩn hóa chuỗi tiếng Việt không dấu để tìm kiếm thông minh
-         */
-        function normalizeText(str) {
-            return str.toLowerCase()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/đ/g, 'd')
-                .trim();
+        function loadUserData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    userData = { ...userData, ...parsed };
+                }
+            } catch (e) {}
+            updateGlobalScoreUI();
         }
 
-        /**
-         * Tính toán phân bố số electron trên từng lớp (K, L, M, N, O, P, Q)
-         */
-        function getElectronShells(z) {
-            // Bảng phân bố lớp vỏ chuẩn cho 118 nguyên tố
-            const standardShells = {
-                1:[1],2:[2],
-                3:[2,1],4:[2,2],5:[2,3],6:[2,4],7:[2,5],8:[2,6],9:[2,7],10:[2,8],
-                11:[2,8,1],12:[2,8,2],13:[2,8,3],14:[2,8,4],15:[2,8,5],16:[2,8,6],17:[2,8,7],18:[2,8,8],
-                19:[2,8,8,1],20:[2,8,8,2],21:[2,8,9,2],22:[2,8,10,2],23:[2,8,11,2],24:[2,8,13,1],25:[2,8,13,2],26:[2,8,14,2],27:[2,8,15,2],28:[2,8,16,2],29:[2,8,18,1],30:[2,8,18,2],31:[2,8,18,3],32:[2,8,18,4],33:[2,8,18,5],34:[2,8,18,6],35:[2,8,18,7],36:[2,8,18,8],
-                37:[2,8,18,8,1],38:[2,8,18,8,2],39:[2,8,18,9,2],40:[2,8,18,10,2],41:[2,8,18,12,1],42:[2,8,18,13,1],43:[2,8,18,13,2],44:[2,8,18,15,1],45:[2,8,18,16,1],46:[2,8,18,18],47:[2,8,18,18,1],48:[2,8,18,18,2],49:[2,8,18,18,3],50:[2,8,18,18,4],51:[2,8,18,18,5],52:[2,8,18,18,6],53:[2,8,18,18,7],54:[2,8,18,18,8],
-                55:[2,8,18,18,8,1],56:[2,8,18,18,8,2],57:[2,8,18,18,9,2],58:[2,8,18,19,9,2],59:[2,8,18,21,8,2],60:[2,8,18,22,8,2],61:[2,8,18,23,8,2],62:[2,8,18,24,8,2],63:[2,8,18,25,8,2],64:[2,8,18,25,9,2],65:[2,8,18,27,8,2],66:[2,8,18,28,8,2],67:[2,8,18,29,8,2],68:[2,8,18,30,8,2],69:[2,8,18,31,8,2],70:[2,8,18,32,8,2],71:[2,8,18,32,9,2],72:[2,8,18,32,10,2],73:[2,8,18,32,11,2],74:[2,8,18,32,12,2],75:[2,8,18,32,13,2],76:[2,8,18,32,14,2],77:[2,8,18,32,15,2],78:[2,8,18,32,17,1],79:[2,8,18,32,18,1],80:[2,8,18,32,18,2],81:[2,8,18,32,18,3],82:[2,8,18,32,18,4],83:[2,8,18,32,18,5],84:[2,8,18,32,18,6],85:[2,8,18,32,18,7],86:[2,8,18,32,18,8],
-                87:[2,8,18,32,18,8,1],88:[2,8,18,32,18,8,2],89:[2,8,18,32,18,9,2],90:[2,8,18,32,18,10,2],91:[2,8,18,32,20,9,2],92:[2,8,18,32,21,9,2],93:[2,8,18,32,22,9,2],94:[2,8,18,32,24,8,2],95:[2,8,18,32,25,8,2],96:[2,8,18,32,25,9,2],97:[2,8,18,32,27,8,2],98:[2,8,18,32,28,8,2],99:[2,8,18,32,29,8,2],100:[2,8,18,32,30,8,2],101:[2,8,18,32,31,8,2],102:[2,8,18,32,32,8,2],103:[2,8,18,32,32,8,3],104:[2,8,18,32,32,10,2],105:[2,8,18,32,32,11,2],106:[2,8,18,32,32,12,2],107:[2,8,18,32,32,13,2],108:[2,8,18,32,32,14,2],109:[2,8,18,32,32,15,2],110:[2,8,18,32,32,16,2],111:[2,8,18,32,32,17,2],112:[2,8,18,32,32,18,2],113:[2,8,18,32,32,18,3],114:[2,8,18,32,32,18,4],115:[2,8,18,32,32,18,5],116:[2,8,18,32,32,18,6],117:[2,8,18,32,32,18,7],118:[2,8,18,32,32,18,8]
-            };
-            return (standardShells[z] || []).join(', ');
+        function saveUserData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
+            } catch (e) {}
+            updateGlobalScoreUI();
         }
 
-        /**
-         * Xác định khối phân lớp (Block s, p, d, f)
-         */
-        function getElementBlock(el) {
-            if (el.category === 'lanthanide' || el.category === 'actinide') return 'Khối f';
-            if (el.col === 1 || el.col === 2 || el.z === 2) return 'Khối s';
-            if (el.col >= 13 && el.col <= 18) return 'Khối p';
-            return 'Khối d';
+        function recordGameScore(gameId, score) {
+            if (score <= 0) return;
+            userData.totalScore += score;
+            if (score > (userData.highScores[gameId] || 0)) {
+                userData.highScores[gameId] = score;
+            }
+            const board = userData.leaderboards[gameId] || [];
+            const now = new Date();
+            const dateStr = `${now.getDate()}/${now.getMonth() + 1} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            board.push({ score, date: dateStr });
+            board.sort((a, b) => b.score - a.score);
+            userData.leaderboards[gameId] = board.slice(0, 5);
+            saveUserData();
+            updateArenaLeaderboard(gameId);
+            document.getElementById('hud-highscore').textContent = userData.highScores[gameId];
         }
 
-        /**
-         * Render thanh chú giải & lọc nhóm nguyên tố
-         */
-        function renderCategoryLegend() {
-            let html = `
-                <button data-cat="all" class="cat-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 border ${activeCategory === 'all' ? 'bg-slate-800 text-white dark:bg-white dark:text-slate-900 border-transparent shadow-sm' : 'bg-slate-100 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700'}">
-                    <span>Tất cả (118)</span>
-                </button>
-            `;
+        function updateGlobalScoreUI() {
+            document.getElementById('header-total-score').textContent = userData.totalScore.toLocaleString('vi-VN');
+            document.getElementById('hero-total-score').textContent = userData.totalScore.toLocaleString('vi-VN');
+        }
 
-            Object.entries(CATEGORIES).forEach(([key, info]) => {
-                const isActive = activeCategory === key;
-                html += `
-                    <button data-cat="${key}" class="cat-btn px-2.5 py-1 rounded-lg text-xs font-medium transition flex items-center gap-1.5 border ${isActive ? 'ring-2 ring-indigo-500 font-bold bg-white dark:bg-slate-800 border-indigo-500 text-slate-900 dark:text-white shadow-sm' : 'bg-white/60 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700/80 hover:bg-white dark:hover:bg-slate-800'}">
-                        <span class="w-2.5 h-2.5 rounded-full ${info.dotColor}"></span>
-                        <span>${info.name}</span>
-                    </button>
-                `;
-            });
+        /* =========================================================================
+           3. PORTAL NAVIGATION & UI RENDERING
+        ========================================================================= */
+        let currentCategory = 'all';
+        let activeGameId = null;
+        let animationFrameId = null;
+        let gameLoopInterval = null;
+        let isPaused = false;
+        let gameState = 'IDLE'; // IDLE, PLAYING, PAUSED, GAMEOVER
 
-            categoryLegend.innerHTML = html;
-
-            // Gắn sự kiện click cho các nút lọc nhóm
+        function filterCategory(cat) {
+            currentCategory = cat;
             document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const selectedCat = btn.getAttribute('data-cat');
-                    activeCategory = (activeCategory === selectedCat && selectedCat !== 'all') ? 'all' : selectedCat;
-                    renderCategoryLegend();
-                    applyFilters();
-                });
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/25 transition-all';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/40 transition-all';
+                }
+            });
+            renderGameGrid();
+        }
+
+        function renderGameGrid() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const grid = document.getElementById('games-grid');
+            grid.innerHTML = '';
+
+            const filtered = GAMES_CATALOG.filter(g => {
+                const matchCat = currentCategory === 'all' || g.category === currentCategory;
+                const matchSearch = g.title.toLowerCase().includes(query) || g.description.toLowerCase().includes(query);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-slate-900/50 rounded-2xl border border-slate-800">
+                        <i class="fa-solid fa-ghost text-4xl text-slate-600 mb-3"></i>
+                        <p class="text-slate-400">Không tìm thấy trò chơi phù hợp với từ khóa của bạn.</p>
+                    </div>`;
+                return;
+            }
+
+            filtered.forEach(game => {
+                const best = userData.highScores[game.id] || 0;
+                const card = document.createElement('div');
+                card.className = 'game-card rounded-2xl overflow-hidden flex flex-col justify-between group';
+                card.innerHTML = `
+                    <div>
+                        <!-- Card Banner Visual -->
+                        <div class="relative h-40 bg-gradient-to-br ${game.color} p-5 flex items-center justify-center overflow-hidden">
+                            <div class="absolute inset-0 bg-[#070913]/35"></div>
+                            <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/10 blur-xl"></div>
+                            <span class="relative text-6xl transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 drop-shadow-[0_0_15px_rgba(0,0,0,0.6)]">
+                                ${game.icon}
+                            </span>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-950/80 text-white border border-white/15 backdrop-blur-sm">
+                                ${game.categoryLabel}
+                            </span>
+                            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-arcade bg-slate-950/80 text-yellow-300 border border-yellow-400/30 flex items-center gap-1">
+                                <i class="fa-solid fa-crown text-[10px]"></i> ${best}
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-5">
+                            <h3 class="font-arcade text-lg font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">
+                                ${game.title}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-400 line-clamp-2 leading-relaxed">
+                                ${game.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2">
+                        <button onclick="launchGame('${game.id}')" class="w-full btn-neon py-2.5 rounded-xl font-arcade text-xs sm:text-sm tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-play"></i> Chơi ngay
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
             });
         }
 
-        /**
-         * Render toàn bộ lưới Bảng tuần hoàn 118 nguyên tố
-         */
-        function renderPeriodicTable() {
-            const fragment = document.createDocumentFragment();
+        function stopAllLoops() {
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = null;
+            }
+            if (gameLoopInterval) {
+                clearInterval(gameLoopInterval);
+                gameLoopInterval = null;
+            }
+            if (memoryTimerInterval) {
+                clearInterval(memoryTimerInterval);
+                memoryTimerInterval = null;
+            }
+        }
 
-            // Render nhãn số thứ tự Chu kỳ (1 -> 7) ở bên trái
-            for (let p = 1; p <= 7; p++) {
-                const periodLabel = document.createElement('div');
-                periodLabel.style.gridRow = p;
-                periodLabel.style.gridColumn = 1;
-                periodLabel.className = 'pointer-events-none flex items-center justify-start -ml-3 text-[10px] font-bold text-slate-400 dark:text-slate-600';
-                periodLabel.textContent = p;
-                fragment.appendChild(periodLabel);
+        function goHome() {
+            stopAllLoops();
+            activeGameId = null;
+            gameState = 'IDLE';
+            document.getElementById('arena-view').classList.add('hidden');
+            document.getElementById('hub-view').classList.remove('hidden');
+            renderGameGrid();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateArenaLeaderboard(gameId) {
+            const list = document.getElementById('arena-leaderboard');
+            const scores = userData.leaderboards[gameId] || [];
+            if (scores.length === 0) {
+                list.innerHTML = `<li class="text-slate-500 text-xs italic py-2">Chưa có kỷ lục nào. Hãy là người đầu tiên ghi điểm!</li>`;
+                return;
+            }
+            list.innerHTML = scores.map((item, idx) => {
+                const rankColors = ['text-yellow-400', 'text-slate-300', 'text-amber-600', 'text-slate-500', 'text-slate-500'];
+                return `
+                    <li class="flex items-center justify-between bg-slate-950/60 px-3 py-2 rounded-xl border border-slate-800/80">
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-arcade font-bold text-xs ${rankColors[idx]}">#${idx + 1}</span>
+                            <span class="text-xs text-slate-400">${item.date}</span>
+                        </div>
+                        <span class="font-arcade font-bold text-cyan-400 text-sm">${item.score}</span>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        function launchGame(gameId) {
+            stopAllLoops();
+            sfx.flip();
+            activeGameId = gameId;
+            isPaused = false;
+            updatePauseButtonUI();
+
+            const gameMeta = GAMES_CATALOG.find(g => g.id === gameId);
+            document.getElementById('hub-view').classList.add('hidden');
+            document.getElementById('arena-view').classList.remove('hidden');
+
+            // Populate Metadata
+            document.getElementById('arena-game-icon').textContent = gameMeta.icon;
+            document.getElementById('arena-game-title').textContent = gameMeta.title;
+            document.getElementById('arena-instructions').textContent = gameMeta.instructions;
+            document.getElementById('hud-score').textContent = '0';
+            document.getElementById('hud-highscore').textContent = userData.highScores[gameId] || 0;
+
+            const keybindsEl = document.getElementById('arena-keybinds');
+            keybindsEl.innerHTML = gameMeta.keybinds.map(kb => `
+                <div class="flex justify-between items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono text-[11px]">${kb.key}</span>
+                    <span class="text-right">${kb.desc}</span>
+                </div>
+            `).join('');
+
+            updateArenaLeaderboard(gameId);
+
+            // Reset UI visibility
+            const canvasWrap = document.getElementById('canvas-wrapper');
+            const memWrap = document.getElementById('memory-wrapper');
+            const hudExtra = document.getElementById('hud-extra');
+            const btnPause = document.getElementById('btn-pause');
+
+            document.getElementById('touch-dpad').classList.add('hidden');
+            document.getElementById('touch-dpad').classList.remove('flex');
+            document.getElementById('touch-lr').classList.add('hidden');
+            document.getElementById('touch-lr').classList.remove('grid');
+            document.getElementById('touch-flap').classList.add('hidden');
+            document.getElementById('touch-flap').classList.remove('flex');
+
+            if (gameId === 'memory') {
+                canvasWrap.classList.add('hidden');
+                memWrap.classList.remove('hidden');
+                hudExtra.classList.add('hidden');
+                btnPause.classList.add('hidden');
+                initMemoryGame();
+            } else {
+                canvasWrap.classList.remove('hidden');
+                memWrap.classList.add('hidden');
+                btnPause.classList.remove('hidden');
+                setupCanvasResolution();
+
+                if (gameId === 'snake') {
+                    hudExtra.classList.add('hidden');
+                    document.getElementById('touch-dpad').classList.remove('hidden');
+                    document.getElementById('touch-dpad').classList.add('flex');
+                    prepareSnake();
+                } else if (gameId === 'breakout') {
+                    hudExtra.classList.remove('hidden');
+                    hudExtra.classList.add('flex');
+                    document.getElementById('hud-extra-label').textContent = 'Mạng:';
+                    document.getElementById('touch-lr').classList.remove('hidden');
+                    document.getElementById('touch-lr').classList.add('grid');
+                    prepareBreakout();
+                } else if (gameId === 'flappy') {
+                    hudExtra.classList.add('hidden');
+                    document.getElementById('touch-flap').classList.remove('hidden');
+                    document.getElementById('touch-flap').classList.add('flex');
+                    prepareFlappy();
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showOverlay(badge, title, subtitle, btnText, finalScore = null) {
+            const ov = document.getElementById('game-overlay');
+            ov.classList.remove('hidden');
+            document.getElementById('overlay-badge').textContent = badge;
+            document.getElementById('overlay-title').textContent = title;
+            document.getElementById('overlay-subtitle').textContent = subtitle;
+            document.getElementById('overlay-action-btn').textContent = btnText;
+
+            const scoreBox = document.getElementById('overlay-score-box');
+            if (finalScore !== null) {
+                scoreBox.classList.remove('hidden');
+                document.getElementById('overlay-final-score').textContent = finalScore;
+            } else {
+                scoreBox.classList.add('hidden');
+            }
+        }
+
+        function hideOverlay() {
+            document.getElementById('game-overlay').classList.add('hidden');
+        }
+
+        function handleOverlayAction() {
+            sfx.init();
+            if (gameState === 'PAUSED') {
+                togglePauseGame();
+                return;
+            }
+            hideOverlay();
+            isPaused = false;
+            updatePauseButtonUI();
+            if (activeGameId === 'snake') startSnake();
+            else if (activeGameId === 'breakout') startBreakout();
+            else if (activeGameId === 'flappy') startFlappy();
+        }
+
+        function togglePauseGame() {
+            if (!activeGameId || activeGameId === 'memory') return;
+            if (gameState === 'PLAYING') {
+                gameState = 'PAUSED';
+                isPaused = true;
+                updatePauseButtonUI();
+                showOverlay('TẠM DỪNG', 'GAME ĐANG DỪNG', 'Nhấn Tiếp tục hoặc phím Space để quay lại trận đấu.', 'TIẾP TỤC');
+            } else if (gameState === 'PAUSED') {
+                gameState = 'PLAYING';
+                isPaused = false;
+                updatePauseButtonUI();
+                hideOverlay();
+                if (activeGameId === 'breakout') breakoutLoop();
+                if (activeGameId === 'flappy') flappyLoop();
+            }
+        }
+
+        function updatePauseButtonUI() {
+            const icon = document.getElementById('pause-icon');
+            const text = document.getElementById('pause-text');
+            if (isPaused) {
+                icon.className = 'fa-solid fa-play';
+                text.textContent = 'Tiếp tục';
+            } else {
+                icon.className = 'fa-solid fa-pause';
+                text.textContent = 'Tạm dừng';
+            }
+        }
+
+        function restartCurrentGame() {
+            if (!activeGameId) return;
+            sfx.flip();
+            launchGame(activeGameId);
+            if (activeGameId !== 'memory') {
+                handleOverlayAction();
+            }
+        }
+
+        /* =========================================================================
+           4. CANVAS SETUP & PARTICLE SYSTEM
+        ========================================================================= */
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+        // Fixed logical resolution for crisp physics across all screens
+        const LOGIC_W = 600;
+        const LOGIC_H = 450;
+
+        function setupCanvasResolution() {
+            canvas.width = LOGIC_W;
+            canvas.height = LOGIC_H;
+        }
+
+        let particles = [];
+        function spawnParticles(x, y, color, count = 14) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 1.5 + Math.random() * 4;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    size: 2 + Math.random() * 3.5,
+                    color
+                });
+            }
+        }
+
+        function updateAndDrawParticles() {
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= 0.03;
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        /* =========================================================================
+           5. GAME 1: NEON SNAKE (RẮN SĂN MỒI)
+        ========================================================================= */
+        const SNAKE_GRID = 20;
+        const SNAKE_COLS = LOGIC_W / SNAKE_GRID; // 30
+        const SNAKE_ROWS = LOGIC_H / SNAKE_GRID; // 22.5 -> 22
+        let snakeBody = [];
+        let snakeDir = { x: 1, y: 0 };
+        let snakeNextDir = { x: 1, y: 0 };
+        let snakeFood = { x: 15, y: 10, hue: 330 };
+        let snakeScore = 0;
+        let snakeSpeed = 120;
+
+        function prepareSnake() {
+            gameState = 'IDLE';
+            snakeBody = [{ x: 8, y: 11 }, { x: 7, y: 11 }, { x: 6, y: 11 }];
+            snakeDir = { x: 1, y: 0 };
+            snakeNextDir = { x: 1, y: 0 };
+            snakeScore = 0;
+            snakeSpeed = 125;
+            particles = [];
+            placeSnakeFood();
+            drawSnakeFrame();
+            showOverlay('RẮN SĂN MỒI NEON', 'SẴN SÀNG SĂN MỒI', 'Thu thập năng lượng neon để phát triển chiều dài!', 'BẮT ĐẦU');
+        }
+
+        function startSnake() {
+            gameState = 'PLAYING';
+            runSnakeLoop();
+        }
+
+        function runSnakeLoop() {
+            if (gameLoopInterval) clearInterval(gameLoopInterval);
+            gameLoopInterval = setInterval(() => {
+                if (gameState !== 'PLAYING') return;
+                updateSnake();
+                drawSnakeFrame();
+            }, snakeSpeed);
+        }
+
+        function placeSnakeFood() {
+            const maxR = Math.floor(LOGIC_H / SNAKE_GRID);
+            let valid = false;
+            while (!valid) {
+                snakeFood.x = Math.floor(Math.random() * SNAKE_COLS);
+                snakeFood.y = Math.floor(Math.random() * maxR);
+                valid = !snakeBody.some(seg => seg.x === snakeFood.x && seg.y === snakeFood.y);
+            }
+            const colors = ['#ff007f', '#ffe600', '#00f3ff', '#b537f2'];
+            snakeFood.color = colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function updateSnake() {
+            snakeDir = { ...snakeNextDir };
+            const head = { x: snakeBody[0].x + snakeDir.x, y: snakeBody[0].y + snakeDir.y };
+            const maxR = Math.floor(LOGIC_H / SNAKE_GRID);
+
+            // Wall collision
+            if (head.x < 0 || head.x >= SNAKE_COLS || head.y < 0 || head.y >= maxR) {
+                endSnakeGame();
+                return;
+            }
+            // Self collision
+            if (snakeBody.some(seg => seg.x === head.x && seg.y === head.y)) {
+                endSnakeGame();
+                return;
             }
 
-            // Ô đánh dấu vị trí Họ Lanthanide (57-71) ở hàng 6, cột 3
-            const laPlaceholder = document.createElement('div');
-            laPlaceholder.style.gridRow = 6;
-            laPlaceholder.style.gridColumn = 3;
-            laPlaceholder.className = 'rounded-lg border border-dashed border-fuchsia-400/80 dark:border-fuchsia-600/70 bg-fuchsia-50/40 dark:bg-fuchsia-950/30 flex flex-col items-center justify-center p-1 text-center cursor-pointer hover:bg-fuchsia-100/70 dark:hover:bg-fuchsia-900/50 transition';
-            laPlaceholder.innerHTML = `
-                <span class="text-[10px] font-mono font-bold text-fuchsia-700 dark:text-fuchsia-300">57–71</span>
-                <span class="text-[10px] font-semibold text-fuchsia-800 dark:text-fuchsia-200 leading-tight mt-0.5">Lanthanide</span>
-            `;
-            laPlaceholder.title = 'Nhấp để lọc Họ Lanthanide (57–71)';
-            laPlaceholder.addEventListener('click', () => {
-                activeCategory = activeCategory === 'lanthanide' ? 'all' : 'lanthanide';
-                renderCategoryLegend();
-                applyFilters();
+            snakeBody.unshift(head);
+
+            // Eat food
+            if (head.x === snakeFood.x && head.y === snakeFood.y) {
+                sfx.eat();
+                snakeScore += 10;
+                document.getElementById('hud-score').textContent = snakeScore;
+                spawnParticles(
+                    snakeFood.x * SNAKE_GRID + SNAKE_GRID / 2,
+                    snakeFood.y * SNAKE_GRID + SNAKE_GRID / 2,
+                    snakeFood.color,
+                    18
+                );
+                placeSnakeFood();
+                // Increase speed smoothly
+                if (snakeSpeed > 55) {
+                    snakeSpeed -= 3;
+                    runSnakeLoop();
+                }
+            } else {
+                snakeBody.pop();
+            }
+        }
+
+        function drawSnakeFrame() {
+            ctx.fillStyle = '#050711';
+            ctx.fillRect(0, 0, LOGIC_W, LOGIC_H);
+
+            // Subtle Grid
+            ctx.strokeStyle = 'rgba(0, 243, 255, 0.05)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x <= LOGIC_W; x += SNAKE_GRID) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, LOGIC_H); ctx.stroke();
+            }
+            for (let y = 0; y <= LOGIC_H; y += SNAKE_GRID) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LOGIC_W, y); ctx.stroke();
+            }
+
+            // Draw Food with Pulse Glow
+            const pulse = Math.sin(Date.now() / 150) * 2;
+            ctx.save();
+            ctx.fillStyle = snakeFood.color;
+            ctx.shadowBlur = 16;
+            ctx.shadowColor = snakeFood.color;
+            ctx.beginPath();
+            ctx.arc(
+                snakeFood.x * SNAKE_GRID + SNAKE_GRID / 2,
+                snakeFood.y * SNAKE_GRID + SNAKE_GRID / 2,
+                SNAKE_GRID / 2.6 + pulse * 0.4,
+                0, Math.PI * 2
+            );
+            ctx.fill();
+            ctx.restore();
+
+            // Draw Snake
+            snakeBody.forEach((seg, index) => {
+                const isHead = index === 0;
+                ctx.save();
+                ctx.fillStyle = isHead ? '#00ff88' : `rgba(0, 243, 255, ${Math.max(0.35, 1 - index * 0.025)})`;
+                ctx.shadowBlur = isHead ? 15 : 8;
+                ctx.shadowColor = isHead ? '#00ff88' : '#00f3ff';
+
+                const pad = isHead ? 1 : 2;
+                ctx.beginPath();
+                ctx.roundRect(
+                    seg.x * SNAKE_GRID + pad,
+                    seg.y * SNAKE_GRID + pad,
+                    SNAKE_GRID - pad * 2,
+                    SNAKE_GRID - pad * 2,
+                    isHead ? 6 : 4
+                );
+                ctx.fill();
+                ctx.restore();
             });
-            fragment.appendChild(laPlaceholder);
 
-            // Ô đánh dấu vị trí Họ Actinide (89-103) ở hàng 7, cột 3
-            const acPlaceholder = document.createElement('div');
-            acPlaceholder.style.gridRow = 7;
-            acPlaceholder.style.gridColumn = 3;
-            acPlaceholder.className = 'rounded-lg border border-dashed border-purple-400/80 dark:border-purple-600/70 bg-purple-50/40 dark:bg-purple-950/30 flex flex-col items-center justify-center p-1 text-center cursor-pointer hover:bg-purple-100/70 dark:hover:bg-purple-900/50 transition';
-            acPlaceholder.innerHTML = `
-                <span class="text-[10px] font-mono font-bold text-purple-700 dark:text-purple-300">89–103</span>
-                <span class="text-[10px] font-semibold text-purple-800 dark:text-purple-200 leading-tight mt-0.5">Actinide</span>
-            `;
-            acPlaceholder.title = 'Nhấp để lọc Họ Actinide (89–103)';
-            acPlaceholder.addEventListener('click', () => {
-                activeCategory = activeCategory === 'actinide' ? 'all' : 'actinide';
-                renderCategoryLegend();
-                applyFilters();
+            updateAndDrawParticles();
+        }
+
+        function endSnakeGame() {
+            gameState = 'GAMEOVER';
+            clearInterval(gameLoopInterval);
+            sfx.gameover();
+            recordGameScore('snake', snakeScore);
+            showOverlay('KẾT THÚC', 'VA CHẠM RỒI!', 'Bạn đã điều khiển rắn rất cừ! Thử lại để phá kỷ lục nhé.', 'CHƠI LẠI', snakeScore);
+        }
+
+        /* =========================================================================
+           6. GAME 2: NEON BREAKOUT (HỨNG BÓNG PHÁ GẠCH)
+        ========================================================================= */
+        let paddle = { x: 250, y: 415, w: 100, h: 14, speed: 8, expandTimer: 0 };
+        let balls = [];
+        let bricks = [];
+        let powerups = [];
+        let breakoutScore = 0;
+        let breakoutLives = 3;
+        let keysPressed = { Left: false, Right: false };
+
+        function prepareBreakout() {
+            gameState = 'IDLE';
+            breakoutScore = 0;
+            breakoutLives = 3;
+            paddle = { x: LOGIC_W / 2 - 50, y: LOGIC_H - 32, w: 100, h: 14, speed: 8, expandTimer: 0 };
+            balls = [{ x: LOGIC_W / 2, y: paddle.y - 10, r: 7, vx: 4, vy: -4 }];
+            powerups = [];
+            particles = [];
+            document.getElementById('hud-score').textContent = '0';
+            document.getElementById('hud-extra-val').textContent = '3';
+            initBreakoutBricks();
+            drawBreakoutFrame();
+            showOverlay('HỨNG BÓNG PHÁ GẠCH', 'PHÁ VỠ TƯỜNG NEON', 'Hứng vật phẩm [M] để mở rộng thanh đỡ và [x2] để nhân đôi bóng!', 'BẮT ĐẦU');
+        }
+
+        function initBreakoutBricks() {
+            bricks = [];
+            const rows = 5;
+            const cols = 8;
+            const pad = 8;
+            const offsetTop = 45;
+            const offsetLeft = 24;
+            const brickW = (LOGIC_W - offsetLeft * 2 - pad * (cols - 1)) / cols;
+            const brickH = 22;
+            const rowColors = ['#ff007f', '#b537f2', '#00f3ff', '#00ff88', '#ffe600'];
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    bricks.push({
+                        x: offsetLeft + c * (brickW + pad),
+                        y: offsetTop + r * (brickH + pad),
+                        w: brickW,
+                        h: brickH,
+                        color: rowColors[r % rowColors.length],
+                        alive: true
+                    });
+                }
+            }
+        }
+
+        function startBreakout() {
+            gameState = 'PLAYING';
+            breakoutLoop();
+        }
+
+        function breakoutLoop() {
+            if (gameState !== 'PLAYING') return;
+            updateBreakout();
+            drawBreakoutFrame();
+            animationFrameId = requestAnimationFrame(breakoutLoop);
+        }
+
+        function updateBreakout() {
+            // Paddle movement
+            if (keysPressed.Left) paddle.x -= paddle.speed;
+            if (keysPressed.Right) paddle.x += paddle.speed;
+            paddle.x = Math.max(0, Math.min(LOGIC_W - paddle.w, paddle.x));
+
+            if (paddle.expandTimer > 0) {
+                paddle.expandTimer--;
+                if (paddle.expandTimer === 0) paddle.w = 100;
+            }
+
+            // Update balls
+            for (let i = balls.length - 1; i >= 0; i--) {
+                const b = balls[i];
+                b.x += b.vx;
+                b.y += b.vy;
+
+                // Wall bounce
+                if (b.x - b.r < 0) { b.x = b.r; b.vx *= -1; sfx.paddle(); }
+                if (b.x + b.r > LOGIC_W) { b.x = LOGIC_W - b.r; b.vx *= -1; sfx.paddle(); }
+                if (b.y - b.r < 0) { b.y = b.r; b.vy *= -1; sfx.paddle(); }
+
+                // Paddle bounce
+                if (b.vy > 0 && b.y + b.r >= paddle.y && b.y - b.r <= paddle.y + paddle.h &&
+                    b.x >= paddle.x && b.x <= paddle.x + paddle.w) {
+                    const hitRatio = (b.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+                    const speed = Math.hypot(b.vx, b.vy);
+                    const angle = hitRatio * (Math.PI / 3);
+                    b.vx = speed * Math.sin(angle);
+                    b.vy = -Math.abs(speed * Math.cos(angle));
+                    b.y = paddle.y - b.r;
+                    sfx.paddle();
+                }
+
+                // Brick collision
+                for (let br of bricks) {
+                    if (!br.alive) continue;
+                    if (b.x + b.r > br.x && b.x - b.r < br.x + br.w &&
+                        b.y + b.r > br.y && b.y - b.r < br.y + br.h) {
+                        br.alive = false;
+                        b.vy *= -1;
+                        breakoutScore += 15;
+                        document.getElementById('hud-score').textContent = breakoutScore;
+                        sfx.brick();
+                        spawnParticles(br.x + br.w / 2, br.y + br.h / 2, br.color, 12);
+
+                        // 22% chance to drop powerup
+                        if (Math.random() < 0.22) {
+                            const type = Math.random() < 0.5 ? 'EXPAND' : 'MULTI';
+                            powerups.push({ x: br.x + br.w / 2, y: br.y + br.h / 2, vy: 2.5, type });
+                        }
+                        break;
+                    }
+                }
+
+                // Ball falls below
+                if (b.y - b.r > LOGIC_H) {
+                    balls.splice(i, 1);
+                }
+            }
+
+            // Check if all balls lost
+            if (balls.length === 0) {
+                breakoutLives--;
+                document.getElementById('hud-extra-val').textContent = breakoutLives;
+                if (breakoutLives <= 0) {
+                    gameState = 'GAMEOVER';
+                    sfx.gameover();
+                    recordGameScore('breakout', breakoutScore);
+                    showOverlay('HẾT MẠNG', 'TRÒ CHƠI KẾT THÚC', 'Bạn đã phá được rất nhiều gạch! Thử lại ngay nhé.', 'CHƠI LẠI', breakoutScore);
+                    return;
+                } else {
+                    sfx.gameover();
+                    paddle.w = 100;
+                    paddle.x = LOGIC_W / 2 - 50;
+                    balls = [{ x: LOGIC_W / 2, y: paddle.y - 12, r: 7, vx: 3.8 * (Math.random() > 0.5 ? 1 : -1), vy: -4.2 }];
+                }
+            }
+
+            // Update Powerups
+            for (let i = powerups.length - 1; i >= 0; i--) {
+                const p = powerups[i];
+                p.y += p.vy;
+                if (p.y + 10 >= paddle.y && p.y - 10 <= paddle.y + paddle.h &&
+                    p.x >= paddle.x && p.x <= paddle.x + paddle.w) {
+                    sfx.powerup();
+                    if (p.type === 'EXPAND') {
+                        paddle.w = 155;
+                        paddle.expandTimer = 600;
+                    } else if (p.type === 'MULTI' && balls.length < 6) {
+                        const base = balls[0];
+                        balls.push({ x: base.x, y: base.y, r: 7, vx: -base.vx, vy: base.vy });
+                    }
+                    powerups.splice(i, 1);
+                } else if (p.y > LOGIC_H) {
+                    powerups.splice(i, 1);
+                }
+            }
+
+            // Next Wave if all bricks cleared
+            if (bricks.every(b => !b.alive)) {
+                sfx.win();
+                breakoutScore += 100;
+                document.getElementById('hud-score').textContent = breakoutScore;
+                initBreakoutBricks();
+                balls.forEach(b => { b.vx *= 1.08; b.vy *= 1.08; });
+            }
+        }
+
+        function drawBreakoutFrame() {
+            ctx.fillStyle = '#050711';
+            ctx.fillRect(0, 0, LOGIC_W, LOGIC_H);
+
+            // Bricks
+            bricks.forEach(br => {
+                if (!br.alive) return;
+                ctx.save();
+                ctx.fillStyle = br.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = br.color;
+                ctx.beginPath();
+                ctx.roundRect(br.x, br.y, br.w, br.h, 5);
+                ctx.fill();
+                ctx.restore();
             });
-            fragment.appendChild(acPlaceholder);
 
-            // Khoảng trống phân tách giữa bảng chính (hàng 1-7) và 2 hàng f-block (hàng 9-10)
-            const spacer = document.createElement('div');
-            spacer.style.gridRow = 8;
-            spacer.style.gridColumn = '1 / span 18';
-            spacer.className = 'h-3 flex items-center pl-14 text-[10px] font-semibold tracking-wider uppercase text-slate-400 dark:text-slate-500';
-            spacer.innerHTML = '<span><i class="fa-solid fa-turn-down mr-1.5"></i>Các nguyên tố phân lớp f (Đất hiếm & Phóng xạ)</span>';
-            fragment.appendChild(spacer);
+            // Powerups
+            powerups.forEach(p => {
+                ctx.save();
+                const col = p.type === 'EXPAND' ? '#00ff88' : '#ffe600';
+                ctx.fillStyle = col;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = col;
+                ctx.beginPath();
+                ctx.roundRect(p.x - 14, p.y - 9, 28, 18, 6);
+                ctx.fill();
+                ctx.fillStyle = '#050711';
+                ctx.font = 'bold 11px Orbitron';
+                ctx.textAlign = 'center';
+                ctx.fillText(p.type === 'EXPAND' ? 'M' : 'x2', p.x, p.y + 4);
+                ctx.restore();
+            });
 
-            // Render từng thẻ nguyên tố (1 -> 118)
-            ELEMENTS.forEach(el => {
-                const catStyle = CATEGORIES[el.category] || CATEGORIES['unknown'];
-                
-                // Chấm chỉ thị trạng thái vật chất ở góc trên bên phải
-                let stateDot = 'bg-emerald-500';
-                if (el.state === 'Lỏng') stateDot = 'bg-blue-500';
-                else if (el.state === 'Khí') stateDot = 'bg-amber-500';
-                else if (el.state === 'Nhân tạo') stateDot = 'bg-purple-500';
+            // Paddle
+            ctx.save();
+            ctx.fillStyle = '#00f3ff';
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = '#00f3ff';
+            ctx.beginPath();
+            ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 7);
+            ctx.fill();
+            ctx.restore();
 
-                const card = document.createElement('button');
-                card.type = 'button';
-                card.id = `el-${el.z}`;
-                card.style.gridColumn = el.col;
-                card.style.gridRow = el.row;
-                card.className = `element-card relative rounded-lg border p-1.5 flex flex-col justify-between text-left focus:outline-none focus:ring-2 focus:ring-indigo-500 ${catStyle.cardClass}`;
-                card.setAttribute('aria-label', `${el.z} - ${el.nameVi} (${el.symbol})`);
+            // Balls
+            balls.forEach(b => {
+                ctx.save();
+                ctx.fillStyle = '#ffffff';
+                ctx.shadowBlur = 14;
+                ctx.shadowColor = '#ff007f';
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
 
-                card.innerHTML = `
-                    <div class="w-full flex items-center justify-between leading-none">
-                        <span class="text-[10px] font-mono font-bold opacity-85">${el.z}</span>
-                        <span class="w-1.5 h-1.5 rounded-full ${stateDot}" title="Trạng thái: ${el.state}"></span>
-                    </div>
-                    <div class="text-base sm:text-lg font-extrabold tracking-tight leading-tight my-0.5 text-center">
-                        ${el.symbol}
-                    </div>
-                    <div class="w-full text-center leading-none">
-                        <div class="text-[9.5px] font-semibold truncate w-full" title="${el.nameVi} (${el.nameEn})">
-                            ${el.nameVi}
+            updateAndDrawParticles();
+        }
+
+        /* =========================================================================
+           7. GAME 3: FLAPPY CYBER
+        ========================================================================= */
+        let ship = { x: 130, y: 210, vy: 0, r: 14 };
+        let pipes = [];
+        let flappyScore = 0;
+        let bgStars = [];
+        let cityBuildings = [];
+        let pipeTimer = 0;
+
+        function prepareFlappy() {
+            gameState = 'IDLE';
+            ship = { x: 130, y: 210, vy: 0, r: 14 };
+            pipes = [];
+            flappyScore = 0;
+            pipeTimer = 0;
+            particles = [];
+            document.getElementById('hud-score').textContent = '0';
+
+            // Init Parallax Background
+            bgStars = Array.from({ length: 40 }, () => ({
+                x: Math.random() * LOGIC_W,
+                y: Math.random() * (LOGIC_H - 80),
+                size: 1 + Math.random() * 2,
+                speed: 0.4 + Math.random() * 0.6
+            }));
+            cityBuildings = Array.from({ length: 14 }, (_, i) => ({
+                x: i * 50,
+                w: 46,
+                h: 60 + Math.random() * 110
+            }));
+
+            drawFlappyFrame();
+            showOverlay('FLAPPY CYBER', 'BAY QUA THÀNH PHỐ LASER', 'Chạm màn hình hoặc nhấn Space để điều khiển phi thuyền!', 'CẤT CÁNH');
+        }
+
+        function startFlappy() {
+            gameState = 'PLAYING';
+            shipFlap();
+            flappyLoop();
+        }
+
+        function shipFlap() {
+            if (gameState !== 'PLAYING') return;
+            ship.vy = -6.4;
+            sfx.flap();
+            spawnParticles(ship.x - 10, ship.y + 4, '#ff007f', 6);
+        }
+
+        function flappyLoop() {
+            if (gameState !== 'PLAYING') return;
+            updateFlappy();
+            drawFlappyFrame();
+            animationFrameId = requestAnimationFrame(flappyLoop);
+        }
+
+        function updateFlappy() {
+            // Parallax updates
+            bgStars.forEach(s => {
+                s.x -= s.speed;
+                if (s.x < 0) s.x = LOGIC_W;
+            });
+            cityBuildings.forEach(b => {
+                b.x -= 1.2;
+                if (b.x + b.w < 0) b.x = LOGIC_W;
+            });
+
+            // Physics
+            ship.vy += 0.34;
+            ship.y += ship.vy;
+
+            // Spawn pipes
+            pipeTimer++;
+            if (pipeTimer >= 95) {
+                pipeTimer = 0;
+                const gap = 128;
+                const minTop = 55;
+                const maxTop = LOGIC_H - gap - 65;
+                const topH = minTop + Math.random() * (maxTop - minTop);
+                pipes.push({ x: LOGIC_W + 20, w: 52, topH, gap, passed: false });
+            }
+
+            // Update pipes & check collisions
+            for (let i = pipes.length - 1; i >= 0; i--) {
+                const p = pipes[i];
+                p.x -= 3.2;
+
+                // Score check
+                if (!p.passed && p.x + p.w < ship.x) {
+                    p.passed = true;
+                    flappyScore++;
+                    document.getElementById('hud-score').textContent = flappyScore;
+                    sfx.eat();
+                }
+
+                // Collision check
+                const hitX = ship.x + ship.r - 3 > p.x && ship.x - ship.r + 3 < p.x + p.w;
+                const hitTop = ship.y - ship.r + 3 < p.topH;
+                const hitBottom = ship.y + ship.r - 3 > p.topH + p.gap;
+
+                if (hitX && (hitTop || hitBottom)) {
+                    endFlappyGame();
+                    return;
+                }
+
+                if (p.x + p.w < -20) pipes.splice(i, 1);
+            }
+
+            // Floor & Ceiling collision
+            if (ship.y + ship.r > LOGIC_H - 12 || ship.y - ship.r < 0) {
+                endFlappyGame();
+            }
+        }
+
+        function drawFlappyFrame() {
+            // Sky gradient
+            const grad = ctx.createLinearGradient(0, 0, 0, LOGIC_H);
+            grad.addColorStop(0, '#050714');
+            grad.addColorStop(1, '#140b29');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, LOGIC_W, LOGIC_H);
+
+            // Stars
+            ctx.fillStyle = '#00f3ff';
+            bgStars.forEach(s => {
+                ctx.globalAlpha = 0.6;
+                ctx.fillRect(s.x, s.y, s.size, s.size);
+            });
+            ctx.globalAlpha = 1;
+
+            // Parallax Cyberpunk Skyline
+            cityBuildings.forEach(b => {
+                ctx.fillStyle = '#0d132b';
+                ctx.fillRect(b.x, LOGIC_H - b.h, b.w, b.h);
+                ctx.strokeStyle = 'rgba(181, 55, 242, 0.25)';
+                ctx.strokeRect(b.x, LOGIC_H - b.h, b.w, b.h);
+            });
+
+            // Laser Pipes
+            pipes.forEach(p => {
+                ctx.save();
+                ctx.fillStyle = '#151936';
+                ctx.strokeStyle = '#ff007f';
+                ctx.lineWidth = 2.5;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = '#ff007f';
+
+                // Top pipe
+                ctx.fillRect(p.x, 0, p.w, p.topH);
+                ctx.strokeRect(p.x, -2, p.w, p.topH + 2);
+
+                // Bottom pipe
+                const botY = p.topH + p.gap;
+                const botH = LOGIC_H - botY;
+                ctx.fillRect(p.x, botY, p.w, botH);
+                ctx.strokeRect(p.x, botY, p.w, botH + 2);
+                ctx.restore();
+            });
+
+            // Neon Ground Line
+            ctx.save();
+            ctx.fillStyle = '#00f3ff';
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = '#00f3ff';
+            ctx.fillRect(0, LOGIC_H - 10, LOGIC_W, 10);
+            ctx.restore();
+
+            // Cyber Ship
+            ctx.save();
+            ctx.translate(ship.x, ship.y);
+            const angle = Math.max(-0.5, Math.min(0.6, ship.vy * 0.06));
+            ctx.rotate(angle);
+
+            ctx.fillStyle = '#00f3ff';
+            ctx.shadowBlur = 16;
+            ctx.shadowColor = '#00f3ff';
+            ctx.beginPath();
+            ctx.moveTo(16, 0);
+            ctx.lineTo(-12, -11);
+            ctx.lineTo(-7, 0);
+            ctx.lineTo(-12, 11);
+            ctx.closePath();
+            ctx.fill();
+
+            // Cockpit core
+            ctx.fillStyle = '#ffe600';
+            ctx.beginPath();
+            ctx.arc(2, 0, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            updateAndDrawParticles();
+        }
+
+        function endFlappyGame() {
+            gameState = 'GAMEOVER';
+            sfx.gameover();
+            spawnParticles(ship.x, ship.y, '#ff007f', 25);
+            drawFlappyFrame();
+            recordGameScore('flappy', flappyScore);
+            showOverlay('RƠI PHI THUYỀN', 'VA CHẠM LASER!', 'Cố gắng giữ nhịp bay đều hơn ở lượt tiếp theo nhé!', 'BAY LẠI', flappyScore);
+        }
+
+        /* =========================================================================
+           8. GAME 4: MEMORY MATCH (LẬT THẺ TRÍ NHỚ)
+        ========================================================================= */
+        const MEMORY_ICONS = ['🚀', '👾', '⚡', '💎', '🔥', '🛸', '🕹️', '🔮', '🧬', '🤖'];
+        let memDifficulty = 'easy'; // easy: 12, medium: 16, hard: 20
+        let memCards = [];
+        let flippedIndices = [];
+        let matchedPairs = 0;
+        let memMoves = 0;
+        let memSeconds = 0;
+        let memoryTimerInterval = null;
+        let memLockBoard = false;
+
+        function setMemoryDifficulty(diff) {
+            memDifficulty = diff;
+            ['easy', 'medium', 'hard'].forEach(d => {
+                const btn = document.getElementById(`mem-diff-${d}`);
+                if (d === diff) {
+                    btn.className = 'mem-diff-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950';
+                } else {
+                    btn.className = 'mem-diff-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300';
+                }
+            });
+            initMemoryGame();
+        }
+
+        function initMemoryGame() {
+            if (memoryTimerInterval) clearInterval(memoryTimerInterval);
+            flippedIndices = [];
+            matchedPairs = 0;
+            memMoves = 0;
+            memSeconds = 0;
+            memLockBoard = false;
+
+            document.getElementById('mem-moves').textContent = '0';
+            document.getElementById('mem-timer').textContent = '00:00';
+            document.getElementById('hud-score').textContent = '0';
+            document.getElementById('memory-win-banner').classList.add('hidden');
+
+            const pairCount = memDifficulty === 'easy' ? 6 : (memDifficulty === 'medium' ? 8 : 10);
+            const selectedIcons = MEMORY_ICONS.slice(0, pairCount);
+            const deck = [...selectedIcons, ...selectedIcons].sort(() => Math.random() - 0.5);
+
+            const grid = document.getElementById('memory-grid');
+            grid.className = memDifficulty === 'hard'
+                ? 'grid grid-cols-5 gap-2 sm:gap-3'
+                : 'grid grid-cols-4 gap-2.5 sm:gap-3.5';
+
+            grid.innerHTML = '';
+            memCards = deck.map((icon, idx) => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'perspective-1000 h-20 sm:h-24 cursor-pointer';
+                cardEl.innerHTML = `
+                    <div id="mem-card-${idx}" class="relative w-full h-full transform-style-3d">
+                        <!-- Front (Hidden Back of Card) -->
+                        <div class="absolute inset-0 backface-hidden rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-cyan-500/30 hover:border-cyan-400 flex items-center justify-center shadow-md">
+                            <i class="fa-solid fa-microchip text-cyan-500/40 text-2xl"></i>
                         </div>
-                        <div class="text-[8.5px] font-mono opacity-75 mt-0.5 truncate">
-                            ${el.mass}
+                        <!-- Back (Revealed Icon) -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-xl bg-gradient-to-br from-purple-900/80 to-cyan-900/80 border-2 border-cyan-400 flex items-center justify-center text-3xl sm:text-4xl shadow-[0_0_15px_rgba(0,243,255,0.3)]">
+                            ${icon}
                         </div>
                     </div>
                 `;
-
-                card.addEventListener('click', () => openElementModal(el.z));
-                fragment.appendChild(card);
+                cardEl.onclick = () => handleMemoryCardClick(idx);
+                grid.appendChild(cardEl);
+                return { icon, matched: false };
             });
 
-            periodicGrid.innerHTML = '';
-            periodicGrid.appendChild(fragment);
+            memoryTimerInterval = setInterval(() => {
+                memSeconds++;
+                const mins = String(Math.floor(memSeconds / 60)).padStart(2, '0');
+                const secs = String(memSeconds % 60).padStart(2, '0');
+                document.getElementById('mem-timer').textContent = `${mins}:${secs}`;
+            }, 1000);
         }
 
-        /**
-         * Áp dụng bộ lọc tìm kiếm, nhóm nguyên tố và trạng thái vật chất
-         */
-        function applyFilters() {
-            const normQuery = normalizeText(searchQuery);
-            let matchCount = 0;
+        function handleMemoryCardClick(idx) {
+            if (memLockBoard || memCards[idx].matched || flippedIndices.includes(idx)) return;
 
-            ELEMENTS.forEach(el => {
-                const card = document.getElementById(`el-${el.z}`);
-                if (!card) return;
+            sfx.flip();
+            document.getElementById(`mem-card-${idx}`).classList.add('rotate-y-180');
+            flippedIndices.push(idx);
 
-                // Kiểm tra khớp nhóm nguyên tố
-                const matchCat = (activeCategory === 'all' || el.category === activeCategory);
+            if (flippedIndices.length === 2) {
+                memMoves++;
+                document.getElementById('mem-moves').textContent = memMoves;
+                const [first, second] = flippedIndices;
 
-                // Kiểm tra khớp trạng thái
-                const matchState = (activeState === 'all' || el.state === activeState);
+                if (memCards[first].icon === memCards[second].icon) {
+                    sfx.match();
+                    memCards[first].matched = true;
+                    memCards[second].matched = true;
+                    matchedPairs++;
+                    flippedIndices = [];
 
-                // Kiểm tra khớp từ khóa tìm kiếm (số hiệu, ký hiệu, tên tiếng Việt hoặc tiếng Anh)
-                let matchSearch = true;
-                if (normQuery !== '') {
-                    const zStr = String(el.z);
-                    const symNorm = normalizeText(el.symbol);
-                    const nameViNorm = normalizeText(el.nameVi);
-                    const nameEnNorm = normalizeText(el.nameEn);
+                    const currentPoints = matchedPairs * 50;
+                    document.getElementById('hud-score').textContent = currentPoints;
 
-                    matchSearch = (
-                        zStr === normQuery ||
-                        zStr.startsWith(normQuery) ||
-                        symNorm.includes(normQuery) ||
-                        nameViNorm.includes(normQuery) ||
-                        nameEnNorm.includes(normQuery)
-                    );
-                }
+                    if (matchedPairs === memCards.length / 2) {
+                        clearInterval(memoryTimerInterval);
+                        sfx.win();
+                        const diffBonus = memDifficulty === 'easy' ? 100 : (memDifficulty === 'medium' ? 250 : 500);
+                        const timeBonus = Math.max(0, 300 - memSeconds * 3);
+                        const totalFinal = currentPoints + diffBonus + timeBonus;
+                        document.getElementById('hud-score').textContent = totalFinal;
+                        recordGameScore('memory', totalFinal);
 
-                const isMatch = matchCat && matchState && matchSearch;
-                if (isMatch) {
-                    card.classList.remove('element-dimmed');
-                    matchCount++;
+                        document.getElementById('memory-win-stats').textContent =
+                            `Thời gian: ${memSeconds} giây • Số lượt lật: ${memMoves} • Tổng điểm: ${totalFinal}`;
+                        document.getElementById('memory-win-banner').classList.remove('hidden');
+                    }
                 } else {
-                    card.classList.add('element-dimmed');
+                    memLockBoard = true;
+                    setTimeout(() => {
+                        document.getElementById(`mem-card-${first}`).classList.remove('rotate-y-180');
+                        document.getElementById(`mem-card-${second}`).classList.remove('rotate-y-180');
+                        flippedIndices = [];
+                        memLockBoard = false;
+                    }, 700);
                 }
-            });
-
-            // Cập nhật thông báo trạng thái lọc
-            if (activeCategory === 'all' && activeState === 'all' && normQuery === '') {
-                filterStatusText.innerHTML = `Hiển thị toàn bộ <strong class="text-slate-700 dark:text-slate-200">118</strong> nguyên tố hóa học.`;
-            } else {
-                filterStatusText.innerHTML = `Tìm thấy <strong class="text-indigo-600 dark:text-indigo-400">${matchCount}</strong> / 118 nguyên tố phù hợp với bộ lọc.`;
             }
         }
 
-        /**
-         * Mở Modal hiển thị chi tiết nguyên tố theo số hiệu nguyên tử Z
-         */
-        function openElementModal(z) {
-            const el = ELEMENTS.find(item => item.z === z);
-            if (!el) return;
-
-            currentModalZ = z;
-            const catStyle = CATEGORIES[el.category] || CATEGORIES['unknown'];
-
-            // Cập nhật màu nền Header của Modal
-            const banner = document.getElementById('modalHeaderBanner');
-            banner.className = `p-6 text-white relative overflow-hidden bg-gradient-to-br ${catStyle.bannerClass}`;
-
-            // Điền thông tin vào các trường
-            document.getElementById('modalBgSymbol').textContent = el.symbol;
-            document.getElementById('modalAtomicNumber').textContent = el.z;
-            document.getElementById('modalSymbol').textContent = el.symbol;
-            document.getElementById('modalAtomicMass').textContent = el.mass;
-            document.getElementById('modalCategoryBadge').textContent = catStyle.name;
-            document.getElementById('modalNameVi').textContent = el.nameVi;
-            document.getElementById('modalNameEn').textContent = `Tên quốc tế: ${el.nameEn}`;
-
-            document.getElementById('modalZVal').textContent = el.z;
-            document.getElementById('modalMassVal').textContent = `${el.mass} u`;
-            document.getElementById('modalStateVal').textContent = el.state;
-            document.getElementById('modalPeriodVal').textContent = `Chu kỳ ${el.period}`;
-            document.getElementById('modalGroupVal').textContent = el.group.startsWith('Họ') ? el.group : `Nhóm ${el.group}`;
-            document.getElementById('modalBlockVal').textContent = getElementBlock(el);
-
-            document.getElementById('modalElectronConfig').textContent = el.config;
-            document.getElementById('modalShellsVal').textContent = `Lớp vỏ e: ${getElectronShells(el.z)}`;
-            document.getElementById('modalDescription').textContent = el.description;
-
-            // Cập nhật nút điều hướng Trước / Tiếp
-            const prevEl = ELEMENTS.find(item => item.z === z - 1);
-            const nextEl = ELEMENTS.find(item => item.z === z + 1);
-            const prevBtn = document.getElementById('prevElementBtn');
-            const nextBtn = document.getElementById('nextElementBtn');
-
-            if (prevEl) {
-                prevBtn.disabled = false;
-                prevBtn.classList.remove('opacity-40', 'cursor-not-allowed');
-                document.getElementById('prevElementLabel').textContent = `${prevEl.z}. ${prevEl.nameVi} (${prevEl.symbol})`;
-            } else {
-                prevBtn.disabled = true;
-                prevBtn.classList.add('opacity-40', 'cursor-not-allowed');
-                document.getElementById('prevElementLabel').textContent = 'Đầu bảng';
+        /* =========================================================================
+           9. UNIFIED INPUT HANDLING (KEYBOARD, MOUSE, TOUCH)
+        ========================================================================= */
+        function triggerControl(action) {
+            if (activeGameId === 'snake' && gameState === 'PLAYING') {
+                if (action === 'UP' && snakeDir.y !== 1) snakeNextDir = { x: 0, y: -1 };
+                if (action === 'DOWN' && snakeDir.y !== -1) snakeNextDir = { x: 0, y: 1 };
+                if (action === 'LEFT' && snakeDir.x !== 1) snakeNextDir = { x: -1, y: 0 };
+                if (action === 'RIGHT' && snakeDir.x !== -1) snakeNextDir = { x: 1, y: 0 };
+            } else if (activeGameId === 'flappy') {
+                if (gameState === 'PLAYING') shipFlap();
             }
-
-            if (nextEl) {
-                nextBtn.disabled = false;
-                nextBtn.classList.remove('opacity-40', 'cursor-not-allowed');
-                document.getElementById('nextElementLabel').textContent = `${nextEl.z}. ${nextEl.nameVi} (${nextEl.symbol})`;
-            } else {
-                nextBtn.disabled = true;
-                nextBtn.classList.add('opacity-40', 'cursor-not-allowed');
-                document.getElementById('nextElementLabel').textContent = 'Cuối bảng';
-            }
-
-            // Hiển thị Modal
-            elementModal.classList.remove('hidden');
-            elementModal.classList.add('flex');
         }
 
-        /**
-         * Đóng Modal chi tiết
-         */
-        function closeElementModal() {
-            elementModal.classList.add('hidden');
-            elementModal.classList.remove('flex');
-            currentModalZ = null;
-        }
+        window.addEventListener('keydown', (e) => {
+            if (!activeGameId || activeGameId === 'memory') return;
 
-        /**
-         * Khởi tạo các sự kiện tương tác
-         */
-        function initEvents() {
-            // Tìm kiếm theo thời gian thực
-            searchInput.addEventListener('input', (e) => {
-                searchQuery = e.target.value;
-                clearSearchBtn.classList.toggle('hidden', searchQuery === '');
-                applyFilters();
-            });
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) {
+                e.preventDefault();
+            }
 
-            // Xóa nhanh ô tìm kiếm
-            clearSearchBtn.addEventListener('click', () => {
-                searchInput.value = '';
-                searchQuery = '';
-                clearSearchBtn.classList.add('hidden');
-                searchInput.focus();
-                applyFilters();
-            });
-
-            // Lọc theo trạng thái vật chất
-            stateFilter.addEventListener('change', (e) => {
-                activeState = e.target.value;
-                applyFilters();
-            });
-
-            // Đặt lại tất cả bộ lọc
-            resetFiltersBtn.addEventListener('click', () => {
-                activeCategory = 'all';
-                activeState = 'all';
-                searchQuery = '';
-                searchInput.value = '';
-                stateFilter.value = 'all';
-                clearSearchBtn.classList.add('hidden');
-                renderCategoryLegend();
-                applyFilters();
-            });
-
-            // Chuyển đổi giao diện Sáng / Tối
-            const toggleTheme = () => {
-                document.documentElement.classList.toggle('dark');
-            };
-            document.getElementById('themeToggleDesktop').addEventListener('click', toggleTheme);
-            document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme);
-
-            // Sự kiện Modal
-            document.getElementById('closeModalBtn').addEventListener('click', closeElementModal);
-            elementModal.addEventListener('click', (e) => {
-                if (e.target === elementModal) closeElementModal();
-            });
-
-            document.getElementById('prevElementBtn').addEventListener('click', () => {
-                if (currentModalZ && currentModalZ > 1) openElementModal(currentModalZ - 1);
-            });
-
-            document.getElementById('nextElementBtn').addEventListener('click', () => {
-                if (currentModalZ && currentModalZ < 118) openElementModal(currentModalZ + 1);
-            });
-
-            // Phím tắt bàn phím (ESC để đóng Modal, Mũi tên Trái/Phải để chuyển nguyên tố)
-            document.addEventListener('keydown', (e) => {
-                if (!elementModal.classList.contains('hidden')) {
-                    if (e.key === 'Escape') closeElementModal();
-                    if (e.key === 'ArrowLeft' && currentModalZ > 1) openElementModal(currentModalZ - 1);
-                    if (e.key === 'ArrowRight' && currentModalZ < 118) openElementModal(currentModalZ + 1);
+            if (e.key === ' ') {
+                if (gameState === 'IDLE' || gameState === 'GAMEOVER') {
+                    handleOverlayAction();
+                } else if (activeGameId === 'flappy' && gameState === 'PLAYING') {
+                    shipFlap();
+                } else {
+                    togglePauseGame();
                 }
-            });
-        }
+                return;
+            }
 
-        // Khởi chạy ứng dụng khi tải trang
-        window.addEventListener('DOMContentLoaded', () => {
-            renderCategoryLegend();
-            renderPeriodicTable();
-            initEvents();
+            if (activeGameId === 'snake') {
+                if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') triggerControl('UP');
+                if (e.key === 'ArrowDown' || e.key.toLowerCase() === 's') triggerControl('DOWN');
+                if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') triggerControl('LEFT');
+                if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') triggerControl('RIGHT');
+            }
+
+            if (activeGameId === 'breakout') {
+                if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') keysPressed.Left = true;
+                if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') keysPressed.Right = true;
+            }
+
+            if (activeGameId === 'flappy') {
+                if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') triggerControl('ACTION');
+            }
         });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') keysPressed.Left = false;
+            if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') keysPressed.Right = false;
+        });
+
+        // Breakout On-Screen Left/Right Hold Buttons
+        const btnLeft = document.getElementById('btn-touch-left');
+        const btnRight = document.getElementById('btn-touch-right');
+        ['pointerdown', 'touchstart'].forEach(evt => {
+            btnLeft.addEventListener(evt, (e) => { e.preventDefault(); keysPressed.Left = true; });
+            btnRight.addEventListener(evt, (e) => { e.preventDefault(); keysPressed.Right = true; });
+        });
+        ['pointerup', 'pointerleave', 'touchend'].forEach(evt => {
+            btnLeft.addEventListener(evt, () => keysPressed.Left = false);
+            btnRight.addEventListener(evt, () => keysPressed.Right = false);
+        });
+
+        // Canvas Pointer / Touch Direct Interactions
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        canvas.addEventListener('pointerdown', (e) => {
+            touchStartX = e.clientX;
+            touchStartY = e.clientY;
+            if (activeGameId === 'flappy' && gameState === 'PLAYING') {
+                shipFlap();
+            }
+            if (activeGameId === 'breakout' && gameState === 'PLAYING') {
+                movePaddleToPointer(e.clientX);
+            }
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+            if (activeGameId === 'breakout' && gameState === 'PLAYING') {
+                movePaddleToPointer(e.clientX);
+            }
+        });
+
+        canvas.addEventListener('touchmove', (e) => {
+            if (activeGameId === 'snake' && gameState === 'PLAYING' && e.touches.length > 0) {
+                const dx = e.touches[0].clientX - touchStartX;
+                const dy = e.touches[0].clientY - touchStartY;
+                if (Math.abs(dx) > 25 || Math.abs(dy) > 25) {
+                    if (Math.abs(dx) > Math.abs(dy)) {
+                        triggerControl(dx > 0 ? 'RIGHT' : 'LEFT');
+                    } else {
+                        triggerControl(dy > 0 ? 'DOWN' : 'UP');
+                    }
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                }
+            }
+        }, { passive: true });
+
+        function movePaddleToPointer(clientX) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = LOGIC_W / rect.width;
+            const canvasX = (clientX - rect.left) * scaleX;
+            paddle.x = Math.max(0, Math.min(LOGIC_W - paddle.w, canvasX - paddle.w / 2));
+        }
+
+        /* =========================================================================
+           10. INITIALIZATION
+        ========================================================================= */
+        window.onload = function() {
+            loadUserData();
+            renderGameGrid();
+        };
     </script>
 </body>
 </html>
