@@ -190,7 +190,7 @@
             ch4: {
                 title: 'Metan (CH₄)',
                 formula: 'Công thức: CH₄ | Góc liên kết: 109.5°',
-                desc: 'Hydrocarbon đơn giản nhất với cấu trúc tứ diện đều hoàn hảo. Nguyên tử Carbon lai hóa sp³ nằm ở tâm, 4 nguyên tử Hydro nằm ở 4 đỉnh tứ diện.',
+                desc: 'Hydrocarbon đơn giản nhất với cấu trúc tam giác cong hoàn hảo. Nguyên tử Carbon lai hóa sp³ nằm ở tâm, 4 nguyên tử Hydro nằm ở 4 gốc hình vuông.',
                 elements: ['C', 'H'],
                 atoms: [
                     { el: 'C', pos: [0, 0, 0] },
@@ -260,9 +260,9 @@
         // Dữ liệu Toán học
         const MATH_DATA = {
             wave: {
-                title: 'Mặt Sóng Giao Thoa',
+                title: 'con rồng bay',
                 formula: 'z = 1.5 · sin(√(x² + y²) - t)',
-                desc: 'Đồ thị hàm số hai biến biểu diễn sự lan truyền của sóng tròn đồng tâm trong không gian 3 chiều. Màu sắc biến thiên theo biên độ cao độ z.',
+                desc: 'Đồ thị hàm số hai biến biểu diễn sự lan truyền của con rồng bay đồng tâm trong không gian 3 chiều. Màu sắc biến thiên theo biên độ cao độ z.',
                 legend: [
                     { color: '#ec4899', label: 'Đỉnh sóng (z > 0)' },
                     { color: '#3b82f6', label: 'Nút sóng (z = 0)' },
@@ -270,9 +270,9 @@
                 ]
             },
             saddle: {
-                title: 'Mặt Yên Ngựa (Paraboloid)',
+                title: 'máy bay(Paraboloid)',
                 formula: 'z = (x² - y²) / 4',
-                desc: 'Mặt bậc hai có độ cong âm (Hyperbolic Paraboloid). Tại gốc tọa độ (0,0,0) xuất hiện điểm yên ngựa: cực tiểu theo trục X nhưng lại là cực đại theo trục Y.',
+                desc: 'Mặt bậc hai có độ cong âm (Hyperbolic Paraboloid). Tại gốc tọa độ (0,0,0) xuất hiện điểm máy bay: cực tiểu theo trục X nhưng lại là cực đại theo trục Y.',
                 legend: [
                     { color: '#f43f5e', label: 'Vùng giá trị dương' },
                     { color: '#8b5cf6', label: 'Vùng giá trị âm' }
